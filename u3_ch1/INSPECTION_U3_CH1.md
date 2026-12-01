@@ -1,3 +1,37 @@
+# ⚠️ Update (version 3): the real lesson was found
+
+My first inspection said Presentation B had **no** U3 Chapitre 1 lesson. **That was wrong.** I had only looked at slides 1–48. **Slides 77–112** of `Cours_U2_Ch02_3et4_incomplet.pptx` are your **Chapitre 03, *Transmission de l'information génétique au cours de la reproduction sexuée***, which is Chapitre 1 of Unité 3 in 2BAC SVT.
+
+This lesson follows the reference PDF chapitre 3 almost exactly:
+- Situation de départ: reproduction schema, caryotypes 2n → n, chatons;
+- **Activité 1** (méiose: Doc 1 photos, Doc 2 schemas, Doc 3 DNA graph, bilan of meiosis to complete);
+- **Activité 2** (diversité: Doc 1 crossing-over, Doc 2 brassage intra, Doc 3 brassage inter);
+- **Activité 3** (fécondation): a title and "Exercice intégré", with no slides yet.
+
+**Consequences: version 3 of the documents and of the slides follows THIS lesson.**
+
+| Point | v2 (based on presentation A) | v3 (based on your lesson B, slides 77–112) |
+|---|---|---|
+| Situation | Doc 1 + chatons | **Doc 1 schema + Doc 2 caryotypes 2n/n (your slide 79) + Doc 3 chatons**. Error in your slide fixed: "Gamètes haploïdes **(2n)**" → **(n)** |
+| Activité 1 | lis / anthère, graph from slide 11, table to complete | **Your documents**: Doc 1 protocol + photos, Doc 2 schemas, Doc 3 DNA graph (reference p. 31: your question "décrire l'évolution… donner une explication" **can** be answered on it), **bilan of meiosis to complete** (your slide 100) |
+| Activité 2 | inter 2n = 6, then intra | **Your order and documents**: Doc 1 crossing-over, Doc 2 intra, Doc 3 inter (2n = 4). In v2 I said that schema was "illegible". That was too severe: it prints at 180 mm and the letters stay readable. In black and white the two colours are hard to tell apart, but the letters can still be read. |
+| Activité 3 | fécondation + ABO | **Activité 3 of your lesson**: Doc 1 fécondation (presentation A, slide 22) + Doc 2 exercice intégré ABO / rhésus (your "Exercice intégré" slide). The slides for questions and answers are **written by me**. |
+| Caryotype | Activité 3 | **Activité 4 (complémentaire)**, because your lesson has no activité on caryotypes and the programme asks for "observation des cartes chromosomiques". **To keep or remove, your choice.** |
+
+Errors corrected in your slides (the lesson stays yours):
+- slide 79: "(2n)" under "gamètes haploïdes" → **(n)**;
+- slide 81 / 82: "diploïde a l'haploïde" → **diploïdie à l'haploïdie**;
+- slide 83: "dégager les grains de pollen" → **cellules-mères des grains de pollen**;
+- slide 96: "à donner" → **a donné**;
+- slide 111: "Activité 2" (fécondation) → **Activité 3**;
+- spelling: "Étapes", "centromères", "restent condensés", "points appelés", "ces chiasmas", "assure-t-elle", "diversité gamétique".
+
+**Verdict v3: Validé.** The documents match your lesson, the programme and the reference PDF. Reservation: Activité 4 is an addition, not in your lesson.
+
+---
+
+*(Original inspection of v1 / v2 below, kept for the record.)*
+
 # Inspection pédagogique: documents of 2BAC SVT – Unité 3 – Chapitre 1
 
 *Transfert de l'information génétique au cours de la reproduction sexuée.* Year 2026-2027, Pr : Omari Mohammed.
