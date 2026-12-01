@@ -1,4 +1,4 @@
-# GAPS_CH11: does the presentation fill the gaps of EVALUATION_CH11.md?
+# GAPS_U3_CH1: does the presentation fill the gaps of EVALUATION_U3_CH1.md?
 
 Source checked: `U_3_chap1_Transfert_de_l_information_génétique.pptx`, 34 slides, 20 embedded images. I looked at each image one by one, not only the extracted text.
 
@@ -6,9 +6,9 @@ The images are pages captured from a Moroccan 2BAC SVT textbook (Unité 3, Chapi
 
 The slides with text only (8, 9, 10, 14, 19, 21, 23, 24, 27, 28, 31, 32) are the **teacher's answers**, not documents.
 
-## 1. Gaps listed in EVALUATION_CH11.md
+## 1. Gaps listed in EVALUATION_U3_CH1.md
 
-| Gap (from EVALUATION_CH11) | Found in the presentation? | Slide(s): what it shows |
+| Gap (from EVALUATION_U3_CH1) | Found in the presentation? | Slide(s): what it shows |
 |---|---|---|
 | **Caryotypes**: making a caryotype, diploidy / haploidy (explicitly in the programme) | **Found** | **Slides 25–26**: "Protocole de réalisation du caryotype métaphasique" (text in 6 steps + Fig 1, classified human ♂ caryotype in colour; Fig 2, caryotypes a / b of a cellule-mère M and a gamète G). **Slide 4**: caryotype of a human skin cell (XX) and of an ovocyte (n = 23). **Slide 29**: caryotypes of the cellules-mères ♂ / ♀ and of the gametes (2 possible caryotypes for the spermatozoids, 1 for the ovules), with seminiferous tube and ovary. |
 | **Caryotypes of other diploid species** + the gamete (n) | **Partly found** | **Slide 30**: table of chromosome numbers in 14 species, plus caryotypes of 2 cats (European ♂ / Persian ♀). The cat caryotypes are **too small**: each is about 240 px wide, so individual chromosomes can't be read, only X / Y. No full classified caryotype of a non-human species. |

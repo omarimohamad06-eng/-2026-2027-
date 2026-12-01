@@ -1,9 +1,9 @@
-// Rendu du PDF « documents chapitre 11 » + images du tableau (Doc06) et du schéma bilan (Doc16).
+// Rendu du PDF « documents U3 chapitre 1 » + images du tableau (Doc16) et du schéma bilan (Doc18).
 // Usage : node build/render.js   (depuis evaluation_ch11/)
 const { chromium } = require('playwright');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const HTML = 'file://' + path.join(__dirname, 'chapitre11.html');
+const HTML = 'file://' + path.join(__dirname, 'chapitre1.html');
 
 const header = `<div style="width:100%;font-family:Carlito,Calibri,sans-serif;font-size:7.6pt;font-weight:700;padding:0 8mm;display:flex;justify-content:space-between">
   <span>Unité 3 : <span style="color:#1f6fb5">Transfert de l’information génétique au cours de la reproduction sexuée – La génétique humaine</span></span>
@@ -16,12 +16,12 @@ const footer = `<div style="width:100%;font-family:'Liberation Serif',serif;font
   const p = await b.newPage({ viewport: { width: 760, height: 1100 }, deviceScaleFactor: 3 });
   await p.goto(HTML, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
-  await p.pdf({ path: path.join(ROOT, '2BAC_SVT_Chapitre_11_Documents.pdf'), format: 'A4', printBackground: true,
+  await p.pdf({ path: path.join(ROOT, '2BAC_SVT_U3_Chapitre_1_Documents.pdf'), format: 'A4', printBackground: true,
     displayHeaderFooter: true, headerTemplate: header, footerTemplate: footer,
     margin: { top: '13mm', bottom: '12mm', left: '8mm', right: '8mm' } });
   // images des documents construits en HTML
   await p.emulateMedia({ media: 'print' });
-  const shots = [['table.nb', 'Doc06_A1_nombre_chromosomes.png'], ['#bilanbody', 'Doc16_schema_bilan.png']];
+  const shots = [['table.nb', 'Doc16_A3_nombre_chromosomes.png'], ['#bilanbody', 'Doc18_schema_bilan.png']];
   for (const [sel, name] of shots) await p.locator(sel).first().screenshot({ path: path.join(ROOT, 'docs', name) });
   await b.close();
   console.log('ok');

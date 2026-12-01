@@ -1,4 +1,6 @@
-# Evaluation: can the reference PDF's Chapitre 3 serve as the documents for 2BAC SVT – Unité 3 – Chapitre 11?
+> **Renamed:** the target is **Unité 3 – Chapitre 1** (the earlier "chapitre 11" was a typo). Wherever this file says "chapitre 11", read "chapitre 1".
+
+# Evaluation: can the reference PDF's Chapitre 3 serve as the documents for 2BAC SVT – Unité 3 – Chapitre 1?
 
 Pr : Omari Mohammed. School year 2026-2027. Evaluation only: nothing has been cropped or built.
 
@@ -144,7 +146,7 @@ The reference Chapitre 3 covers the **core** of the chapter well: meiosis, the D
 
 It is **missing a notion that is explicitly in the programme**: *observation des cartes chromosomiques (caryotypes) des espèces diploïdes*. It also has no Schéma bilan, and no cycles de développement, if your orientations include them.
 
-### Proposed list of documents for chapitre 11, in teaching order
+### Proposed list of documents for U3 chapitre 1, in teaching order
 
 **Situation de départ**
 - Doc 1: reproduction schema Homme/Femme, méiose → gamètes (n) → fécondation → œuf (2n). *(ref. p. 29)*

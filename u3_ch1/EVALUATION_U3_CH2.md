@@ -2,7 +2,7 @@
 
 Pr : Omari Mohammed. School year 2026-2027. Evaluation only: nothing has been cropped or built.
 
-The reference is the same PDF as in `EVALUATION_CH11.md`: Prof. BELAADEL Abdelaziz, 2BAC PC ("2BSPC-BIOF"), 42 pages. I looked at Chapitre 4 (**pp. 34–42**) as rendered pages, not only as extracted text. Your document style is described in §1.2 of `EVALUATION_CH11.md`.
+The reference is the same PDF as in `EVALUATION_U3_CH1.md`: Prof. BELAADEL Abdelaziz, 2BAC PC ("2BSPC-BIOF"), 42 pages. I looked at Chapitre 4 (**pp. 34–42**) as rendered pages, not only as extracted text. Your document style is described in §1.2 of `EVALUATION_U3_CH1.md`.
 
 > Reminder: these are a colleague's documents. Ask Prof. Belaadel for permission, or at least credit him, before you redistribute them.
 
