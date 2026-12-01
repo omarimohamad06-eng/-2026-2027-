@@ -192,7 +192,7 @@ s = H.text_slide(["Les cellules-mères contiennent **46 chromosomes (23 paires)*
                   "chromosomes (2n → n)."], size=19)
 mark_new("a4", s)
 s = content(); title(s, "3) Nombre de chromosomes chez les diploïdes (Doc 3)")
-rows2 = [["Espèce", "2n", "Espèce", "2n"], ["Homme", "46", "Oignon", "16"], ["Singe", "48", "Pomme de terre", "48"],
+rows2 = [["Espèce", "2n", "Espèce", "2n"], ["Homme", "46", "Oignon", "16"], ["Chimpanzé", "48", "Pomme de terre", "48"],
          ["Cheval", "64", "Blé", "42"], ["Chien", "78", "Tomate", "24"], ["Lapin", "44", "Pois", "14"],
          ["Grenouille", "24", "Seigle", "14"], ["Papillon", "380", "Maïs", "20"]]
 t2 = s.shapes.add_table(8, 4, Emu(80000), Emu(620000), Emu(3340000), Emu(3000000)).table

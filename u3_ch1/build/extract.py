@@ -81,11 +81,38 @@ DOCS = [
     ("Doc_reponse_A2_brassage_intra_complete", lambda: slide("B105_intra_complete"), "corrigé (leçon diapo 105)"),
 ]
 
+def label_fix(img, box, text, font, size, fill, align="center"):
+    """Couvre une étiquette erronée de l'image et réécrit le texte corrigé."""
+    from PIL import ImageFont
+    d = ImageDraw.Draw(img)
+    bg = img.getpixel((box[0] - 4, box[1] + 2))
+    d.rectangle(box, fill=bg)
+    f = ImageFont.truetype(font, size)
+    w = d.textlength(text, font=f)
+    x = (box[0] + box[2]) / 2 - w / 2 if align == "center" else box[0]
+    top = box[1] + ((box[3] - box[1]) - (f.getbbox(text)[3] - f.getbbox(text)[1])) / 2 - f.getbbox(text)[1]
+    d.text((x, top), text, font=f, fill=fill)
+    return img
+
+
+CB = "/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf"
+CR = "/usr/share/fonts/truetype/crosextra/Carlito-Regular.ttf"
+IMG_FIXES = {
+    # « Paire des chromosomes homologues » -> « Paire de chromosomes homologues »
+    "Doc06_A2_crossing_over": lambda im: label_fix(im, (880, 514, 1345, 553), "Paire de chromosomes", CB, 46, (0, 32, 96)),
+    # « Expulsion d'un ovule » -> ovocyte (c'est un ovocyte II qui est expulsé à l'ovulation)
+    "Doc13_A4_caryotypes_cellules_meres_gametes":
+        lambda im: label_fix(im, (477, 116, 545, 132), "d’un ovocyte", CR, 13, (60, 60, 60), align="left"),
+}
+
+
 if __name__ == "__main__":
     for f in list(OUT.glob("Doc*.png")) + list(WEB.glob("Doc*.jpg")):
         f.unlink()
     for name, fn, src in DOCS:
         im = fn()
+        if name in IMG_FIXES:
+            im = IMG_FIXES[name](im.convert("RGB"))
         im.save(OUT / f"{name}.png", optimize=True)
         # copie compressée pour le PDF (JPEG qualité 90, mêmes pixels)
         WEB.mkdir(exist_ok=True)
