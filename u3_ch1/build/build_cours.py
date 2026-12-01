@@ -32,6 +32,8 @@ CORRECTIONS = [
     ("Au niveau de ses chiasmas", "Au niveau de ces chiasmas"),
     ("diversité gamétiques", "diversité gamétique"),
     ("La méiose à travers", "La méiose, à travers"),
+    ("on la séparation des chromatides", "on a la séparation des chromatides"),
+    ("du nombre de chromosome de 2n à n", "du nombre de chromosomes de 2n à n"),
 ]
 LOG = []
 
@@ -67,9 +69,26 @@ def fix_text(shapes, slide_no):
                     LOG.append((slide_no, f"{old} → {new}"))
 
 
+def q_to_Q(shapes, slide_no):
+    """Quantité d'ADN : « q » (diapos de la leçon) -> « Q », comme dans le document 3."""
+    import re
+    for sh in shapes:
+        if sh.shape_type == 6:
+            q_to_Q(sh.shapes, slide_no); continue
+        if not sh.has_text_frame:
+            continue
+        for p_ in sh.text_frame.paragraphs:
+            for r in p_.runs:
+                new = re.sub(r"(?<![A-Za-zÀ-ÿ])(\d*)q(?![A-Za-zÀ-ÿ])", r"\1Q", r.text)
+                if new != r.text:
+                    r.text = new
+                    LOG.append((slide_no, "q → Q"))
+
+
 src = list(P.slides)[:N_ORIG]
 for n in KEEP:
     fix_text(src[n - 1].shapes, n)
+    q_to_Q(src[n - 1].shapes, n)
 
 # diapo 102 : document du crossing-over remplacé par la version corrigée (texte + étiquette)
 def replace_picture(slide, png):
