@@ -141,37 +141,27 @@ mark_new("a3_doc1", s)
 
 # ------------------------------------------------------------------ Activité 3 : exercice intégré (Doc 2)
 s = H.doc_slide("2) Exercice intégré : groupes sanguins ABO et rhésus (Doc 2)", "Doc10_A3_exercice_ABO_rhesus.png",
-                ["Compléter| le document 2. |Calculer| le nombre de combinaisons de zygotes possibles pour ce couple "
+                ["Compléter| le document 2 (allèles des gamètes et des cellules-œufs). |Calculer| le nombre de combinaisons de zygotes possibles pour ce couple "
                  "(2n = 46) et la probabilité d’avoir deux enfants identiques (non jumeaux). |Déduire| le rôle de la "
                  "fécondation dans la diversité génétique et le maintien du caryotype."], qsize=14)
 mark_new("a3_doc2", s)
-# Réponse 1 : génotypes des parents et des gamètes
-s = H.text_slide(["1. **Génotypes des parents** (chromosomes 1 et 9) :",
-                  ("•", "Homme [A, Rh+] : **Rh+//Rh− ; A//O** (hétérozygote pour les deux gènes)."),
-                  ("•", "Femme [B, Rh+] : **Rh+//Rh− ; B//O** (hétérozygote pour les deux gènes)."),
-                  "**Génotypes des gamètes** : grâce au brassage interchromosomique (gènes portés par deux paires "
-                  "différentes), chaque parent produit 4 types de gamètes équiprobables (25 % chacun) :",
-                  ("•", "Gamètes mâles : **Rh+ A**, **Rh+ O**, **Rh− A**, **Rh− O**."),
-                  ("•", "Gamètes femelles : **Rh+ B**, **Rh+ O**, **Rh− B**, **Rh− O**.")], size=18)
+# Réponse 1 : allèles des gamètes (sans les notions de génotype / phénotype, vues au chapitre 2)
+s = H.text_slide(["1. Chaque cellule-mère porte deux allèles de chaque gène : **Rh+ et Rh−** (paire 1) et **A et O** "
+                  "chez l’homme, **B et O** chez la femme (paire 9).",
+                  "Lors de la méiose, les chromosomes homologues se séparent et se répartissent **au hasard** "
+                  "(brassage interchromosomique) : chaque gamète reçoit **un seul allèle de chaque gène**, et chaque "
+                  "parent produit 4 types de gamètes équiprobables (25 % chacun) :",
+                  ("•", "Gamètes mâles : **(Rh+, A)**, **(Rh+, O)**, **(Rh−, A)**, **(Rh−, O)**."),
+                  ("•", "Gamètes femelles : **(Rh+, B)**, **(Rh+, O)**, **(Rh−, B)**, **(Rh−, O)**.")], size=18)
 mark_new("a3_doc2", s)
 
-# Réponse 1 (suite) : échiquier des zygotes
+# Réponse 1 (suite) : tableau des cellules-œufs
 s = H.content(); H.reponses(s)
 H.textbox(s, 60000, 400000, H.PANEL_W - 120000, 300000,
-          [["1. (suite) **Génotypes et phénotypes des zygotes** (échiquier de croisement) :"]], size=15, align="l",
-          space=0)
+          [["1. (suite) **Allèles portés par les cellules-œufs** (paire 1 ; paire 9) :"]], size=15, align="l", space=0)
 MALE = [("Rh+", "A"), ("Rh+", "O"), ("Rh−", "A"), ("Rh−", "O")]
 FEM = [("Rh+", "B"), ("Rh+", "O"), ("Rh−", "B"), ("Rh−", "O")]
-
-
-def pheno(r1, r2, a1, a2):
-    rh = "Rh+" if "Rh+" in (r1, r2) else "Rh−"
-    g = {a1, a2} - {"O"}
-    abo = "AB" if g == {"A", "B"} else (g.pop() if g else "O")
-    return f"[{abo}, {rh}]"
-
-
-tbl = s.shapes.add_table(5, 5, Emu(60000), Emu(720000), Emu(H.PANEL_W - 120000), Emu(3600000)).table
+tbl = s.shapes.add_table(5, 5, Emu(60000), Emu(720000), Emu(H.PANEL_W - 120000), Emu(3500000)).table
 tbl.columns[0].width = Emu(1300000)
 for j in range(1, 5):
     tbl.columns[j].width = Emu((H.PANEL_W - 120000 - 1300000) // 4)
@@ -189,20 +179,18 @@ def cell(i, j, lines):
 
 cell(0, 0, [("♀ \\ ♂", "FFFFFF", 12)])
 for j, (r, a) in enumerate(MALE, 1):
-    cell(0, j, [(f"{r} {a}", "FFFFFF", 13), ("25 %", "FFFFFF", 10)])
+    cell(0, j, [(f"({r}, {a})", "FFFFFF", 13)])
 for i, (rf, af) in enumerate(FEM, 1):
-    cell(i, 0, [(f"{rf} {af}", "002060", 13), ("25 %", "002060", 10)])
+    cell(i, 0, [(f"({rf}, {af})", "002060", 13)])
     for j, (rm, am) in enumerate(MALE, 1):
-        cell(i, j, [(f"{rm}//{rf} ; {am}//{af}", "scheme:tx1", 11), (pheno(rm, rf, am, af), "FF0000", 12)])
-H.textbox(s, 60000, 4380000, H.PANEL_W - 120000, 600000,
-          ["Chaque case a une probabilité de 1/16. Phénotypes possibles : [AB, Rh+] 3/16 ; [A, Rh+] 3/16 ; "
-           "[B, Rh+] 3/16 ; [O, Rh+] 3/16 ; [AB, Rh−] 1/16 ; [A, Rh−] 1/16 ; [B, Rh−] 1/16 ; [O, Rh−] 1/16 "
-           "(rappel : A et B codominants, O récessif ; Rh+ dominant)."], size=12)
+        cell(i, j, [(f"{rm} et {rf}", "scheme:tx1", 13), (f"{am} et {af}", "C00000", 13)])
+H.textbox(s, 60000, 4300000, H.PANEL_W - 120000, 600000,
+          ["Chaque cellule-œuf reçoit **un allèle de chaque gène venant du père** et **un allèle venant de la "
+           "mère** : elle est de nouveau diploïde. Les 16 combinaisons sont équiprobables (1/16 chacune)."], size=14)
 mark_new("a3_doc2", s)
 
-s = H.text_slide(["Pour ces deux seuls gènes, la fécondation donne **4 × 4 = 16** combinaisons de zygotes, "
-                  "soit 12 génotypes différents et 8 phénotypes différents.",
-                  "2. Avec 23 paires : chaque parent produit 2²³ types de gamètes ; nombre de zygotes possibles : "
+s = H.text_slide(["Pour ces deux seuls gènes, la fécondation donne **4 × 4 = 16** combinaisons de cellules-œufs.",
+                  "2. Avec 23 paires : chaque parent produit 2²³ types de gamètes ; nombre de cellules-œufs possibles : "
                   "**2²³ × 2²³ = 2⁴⁶ ≈ 7·10¹³** (sans compter le crossing-over). Probabilité d’avoir deux enfants "
                   "identiques : **1 / 2⁴⁶ ≈ 1,4·10⁻¹⁴**, pratiquement nulle.",
                   "3. La fécondation, rencontre au hasard des gamètes, **amplifie le brassage** réalisé par la méiose "
