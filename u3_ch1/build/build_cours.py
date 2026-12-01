@@ -71,6 +71,24 @@ src = list(P.slides)[:N_ORIG]
 for n in KEEP:
     fix_text(src[n - 1].shapes, n)
 
+# diapo 102 : document du crossing-over remplacé par la version corrigée (texte + étiquette)
+def replace_picture(slide, png):
+    from PIL import Image as _I
+    pics = [sh for sh in slide.shapes if sh.shape_type == 13]
+    pic = max(pics, key=lambda p_: p_.width * p_.height)
+    _, rid = slide.part.get_or_add_image_part(str(png))
+    pic._element.blipFill.blip.rEmbed = rid
+    w, h = _I.open(png).size
+    bx, by, bw, bh = pic.left, pic.top, pic.width, pic.height
+    r = min(bw / w, bh / h)
+    pic.width, pic.height = int(w * r), int(h * r)
+    pic.left, pic.top = bx + (bw - pic.width) // 2, by
+    pic.crop_left = pic.crop_right = pic.crop_top = pic.crop_bottom = 0
+
+
+replace_picture(src[101], H.ROOT / "docs" / "Doc06b_A2_crossing_over_document.png")
+LOG.append((102, "document du crossing-over remplacé par la version corrigée"))
+
 # numéros : chapitre 03 → 01 ; 2e « Activité 2 » (fécondation) → 3
 for sh in src[76].shapes:
     if sh.has_text_frame and sh.text_frame.text.strip() == "03":
@@ -194,14 +212,15 @@ mark_new("a4", s)
 s = content(); title(s, "3) Nombre de chromosomes chez les diploïdes (Doc 3)")
 rows2 = [["Espèce", "2n", "Espèce", "2n"], ["Homme", "46", "Oignon", "16"], ["Chimpanzé", "48", "Pomme de terre", "48"],
          ["Cheval", "64", "Blé", "42"], ["Chien", "78", "Tomate", "24"], ["Lapin", "44", "Pois", "14"],
-         ["Grenouille", "24", "Seigle", "14"], ["Papillon", "380", "Maïs", "20"]]
-t2 = s.shapes.add_table(8, 4, Emu(80000), Emu(620000), Emu(3340000), Emu(3000000)).table
-for j, wd in enumerate((880000, 480000, 1460000, 480000)):
+         ["Grenouille", "26", "Seigle", "14"], ["Drosophile", "8", "Maïs", "20"],
+         ["Chat", "38", "Ophioglosse", "1260"]]
+t2 = s.shapes.add_table(9, 4, Emu(60000), Emu(600000), Emu(3400000), Emu(2900000)).table
+for j, wd in enumerate((1000000, 380000, 1360000, 660000)):
     t2.columns[j].width = Emu(wd)
 for i, row in enumerate(rows2):
     for j, v in enumerate(row):
         c = t2.cell(i, j); c.text = ""
-        add_runs(c.text_frame.paragraphs[0], [(v, "FFFFFF" if i == 0 else "scheme:tx1")], 12, "Cairo")
+        add_runs(c.text_frame.paragraphs[0], [(v, "FFFFFF" if i == 0 else "scheme:tx1")], 11, "Cairo")
         c.text_frame.paragraphs[0]._p.get_or_add_pPr().set("algn", "ctr" if j % 2 else "l")
 H.picture(s, "Doc15_A4_caryotypes_chats.png", 3480000, 620000, H.PANEL_W - 3560000, 3350000)
 H.question_box(s, ["Montrer| que le nombre de chromosomes est caractéristique de l’espèce mais n’est pas lié à sa "
@@ -209,7 +228,7 @@ H.question_box(s, ["Montrer| que le nombre de chromosomes est caractéristique d
                    "femelle. |Justifier|."], size=15)
 mark_new("a4", s)
 s = H.text_slide(["1. Le nombre de chromosomes est **caractéristique de l’espèce**, mais il n’est pas lié à la "
-                  "complexité : le papillon (380) en a beaucoup plus que l’Homme (46).",
+                  "complexité : une fougère, l’ophioglosse (≈ 1 260), en a beaucoup plus que l’Homme (46), et la drosophile n’en a que 8.",
                   "2. Chat : **2n = 38 = 36 A + XY** (chat européen : mâle, il porte Y) ; **2n = 38 = 36 A + XX** "
                   "(chat persan : femelle).",
                   "Les cellules somatiques sont **diploïdes (2n)** ; les gamètes sont **haploïdes (n)**. La méiose "

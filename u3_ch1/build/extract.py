@@ -97,7 +97,28 @@ def label_fix(img, box, text, font, size, fill, align="center"):
 
 CB = "/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf"
 CR = "/usr/share/fonts/truetype/crosextra/Carlito-Regular.ttf"
+def fix_abo_header(im):
+    """Case d'en-tête du tableau : « Gamètes males » -> « Gamètes mâles » (texte en diagonale)."""
+    import math
+    from PIL import ImageFont
+    x0, y0, x1, y1 = 71, 1006, 517, 1248            # intérieur de la case (bordures conservées)
+    d = ImageDraw.Draw(im)
+    d.rectangle((x0, y0, x1, y1), fill="white")
+    d.line([(x0 - 1, y0 - 1), (x1 + 1, y1 + 1)], fill="black", width=5)
+    ang = math.degrees(math.atan2(y1 - y0, x1 - x0))
+    f = ImageFont.truetype(CB, 44)
+    for txt, col, (cx, cy) in (("Gamètes mâles", (45, 117, 182), (350, 1098)),
+                               ("Gamètes femelles", (251, 122, 208), (232, 1162))):
+        w = int(f.getlength(txt)) + 10
+        lay = Image.new("RGBA", (w, 80), (255, 255, 255, 0))
+        ImageDraw.Draw(lay).text((5, 5), txt, font=f, fill=col + (255,))
+        rot = lay.rotate(-ang, expand=True, resample=Image.BICUBIC)
+        im.paste(rot, (int(cx - rot.width / 2), int(cy - rot.height / 2)), rot)
+    return im
+
+
 IMG_FIXES = {
+    "Doc10_A3_exercice_ABO_rhesus": fix_abo_header,
     # « Paire des chromosomes homologues » -> « Paire de chromosomes homologues »
     "Doc06_A2_crossing_over": lambda im: label_fix(im, (880, 514, 1345, 553), "Paire de chromosomes", CB, 46, (0, 32, 96)),
     # « Expulsion d'un ovule » -> ovocyte (c'est un ovocyte II qui est expulsé à l'ovulation)

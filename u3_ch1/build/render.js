@@ -21,7 +21,7 @@ const footer = `<div style="width:100%;font-family:'Liberation Serif',serif;font
     margin: { top: '13mm', bottom: '12mm', left: '8mm', right: '8mm' } });
   // images des documents construits en HTML
   await p.emulateMedia({ media: 'print' });
-  const shots = [['table.nb', 'Doc14_A4_nombre_chromosomes.png'], ['#bilanbody', 'Doc16_schema_bilan.png']];
+  const shots = [['table.nb', 'Doc14_A4_nombre_chromosomes.png'], ['#bilanbody', 'Doc16_schema_bilan.png'], ['.frame:has(img[src*="Doc06_A2_crossing_over"])', 'Doc06b_A2_crossing_over_document.png']];
   for (const [sel, name] of shots) await p.locator(sel).first().screenshot({ path: path.join(ROOT, 'docs', name) });
   await b.close();
   console.log('ok');
