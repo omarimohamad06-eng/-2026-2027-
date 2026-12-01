@@ -8,6 +8,7 @@ OUT = Path(__file__).resolve().parent.parent / "gifs"
 OUT.mkdir(exist_ok=True)
 
 FPS_MS, PER_PHASE, HOLD, LAST_HOLD = 70, 16, 2800, 4000
+CREDIT = "Pr : Omari Mohammed  •  2BAC SVT  •  2026-2027"
 
 
 def chrome(p, app, num, total, title, caption, phase, nph, label="Technique"):
@@ -15,7 +16,7 @@ def chrome(p, app, num, total, title, caption, phase, nph, label="Technique"):
     p.rect(12, 10, W - 12, 52, r=10, fill=BAND)
     p.text(26, 31, app, 20, RED, anchor="lm")
     x = 26 + p.tlen(app, 20) + 8
-    p.text(x, 31, f"{label} {num}/{total} : {title}", 20, BLUE, anchor="lm")
+    p.text(x, 31, (f"{label} {num}/{total} : {title}" if label else title), 20, BLUE, anchor="lm")
     # légende
     p.rect(12, 400, W - 12, 462, r=10, fill=CAPBG)
     p.text(26, 413, f"{phase + 1}.", 18, RED, anchor="lm")
@@ -34,8 +35,7 @@ def chrome(p, app, num, total, title, caption, phase, nph, label="Technique"):
     for k in range(nph):
         cx = 30 + k * 20
         p.circle(cx, 481, 6, fill=ORANGE if k == phase else (BLUE if k < phase else (215, 220, 228)))
-    cr = "Pr : Omari Mohammed  •  2BAC SVT  •  2026-2027"
-    p.text(W - 16, 481, cr, 13, (110, 110, 110), bold=False, anchor="rm")
+    p.text(W - 16, 481, CREDIT, 13, (110, 110, 110), bold=False, anchor="rm")
 
 
 def render(name, app, num, total, title, phases):
