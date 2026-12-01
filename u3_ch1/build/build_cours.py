@@ -179,7 +179,7 @@ s = H.text_slide(["1. Protocole : prélèvement de cellules, culture, blocage en
                   "**gamète femelle**.",
                   "2. Le nombre de chromosomes passe de 46 à 23 : le gamète G provient de la **méiose**."], size=17)
 mark_new("a4", s)
-s = content(); title(s, "2) Nombre de chromosomes chez les diploïdes (Doc 2)")
+s = content(); title(s, "3) Nombre de chromosomes chez les diploïdes (Doc 3)")
 rows2 = [["Espèce", "2n", "Espèce", "2n"], ["Homme", "46", "Oignon", "16"], ["Singe", "48", "Pomme de terre", "48"],
          ["Cheval", "64", "Blé", "42"], ["Chien", "78", "Tomate", "24"], ["Lapin", "44", "Pois", "14"],
          ["Grenouille", "24", "Seigle", "14"], ["Papillon", "380", "Maïs", "20"]]

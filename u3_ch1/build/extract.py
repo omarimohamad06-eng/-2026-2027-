@@ -61,17 +61,17 @@ def situation_caryotypes():
 
 
 DOCS = [
-    # (fichier, fonction de production, source) — ordre de la leçon (présentation B, chapitre 3)
-    ("Doc01_situation_reproduction_sexuee", lambda: ref_clip(29, (38, 134, 578, 425)), "PDF réf. p. 29 / B diapo 78"),
-    ("Doc02_situation_caryotypes", situation_caryotypes, "B diapo 79"),
-    ("Doc03_situation_chatons", lambda: ref_clip(29, (294, 433, 572, 619)), "PDF réf. p. 29 / B diapo 80"),
-    ("Doc04_A1_photos_meiose", lambda: ref_clip(30, (111, 217, 467, 416)), "PDF réf. p. 30 / B diapo 83"),
-    ("Doc05_A1_etapes_meiose", lambda: ref_clip(30, (30, 444, 574, 716)), "PDF réf. p. 30 / B diapo 84"),
-    ("Doc06_A1_graphe_ADN_meiose", lambda: ref_clip(31, (20, 66, 552, 356)), "PDF réf. p. 31 / B diapo 96"),
-    ("Doc07_A1_bilan_meiose", lambda: slide("B100_bilan", (42, 35, 1218, 830)), "B diapo 100"),
-    ("Doc08_A2_crossing_over", lambda: ref_clip(31, (12, 534, 581, 726)), "PDF réf. p. 31 / B diapo 102"),
-    ("Doc09_A2_brassage_intra", lambda: ref_clip(32, (12, 44, 577, 300)), "PDF réf. p. 32 / B diapo 104"),
-    ("Doc10_A2_brassage_inter", lambda: ref_clip(32, (17, 408, 577, 744)), "PDF réf. p. 32 / B diapo 107"),
+    # Documents de la version 2, rangés dans l'ordre du chapitre 3 du PDF de référence
+    ("Doc01_situation_reproduction_sexuee", lambda: ref_clip(29, (38, 134, 578, 425)), "PDF réf. p. 29"),
+    ("Doc02_situation_chatons", lambda: ref_clip(29, (294, 433, 572, 619)), "PDF réf. p. 29"),
+    ("Doc03_A1_fleur_lis_anthere", lambda: slide("s06_1", (24, 372, 1050, 625)), "présentation A diapo 6"),
+    ("Doc04_A1_photos_meiose", lambda: ref_clip(30, (111, 217, 467, 416)), "PDF réf. p. 30"),
+    ("Doc05_A1_etapes_meiose", lambda: ref_clip(30, (30, 444, 574, 716)), "PDF réf. p. 30"),
+    ("Doc06_A1_graphe_ADN_meiose", lambda: slide("s11_1", (262, 126, 1064, 428)), "présentation A diapo 11"),
+    ("Doc07_A1_tableau_a_completer", merge_table, "présentation A diapos 12 + 13"),
+    ("Doc08_A2_crossing_over", lambda: ref_clip(31, (12, 534, 581, 726)), "PDF réf. p. 31"),
+    ("Doc09_A2_brassage_intra", lambda: ref_clip(32, (12, 44, 577, 300)), "PDF réf. p. 32"),
+    ("Doc10_A2_brassage_inter", lambda: slide("s18_1", (350, 8, 876, 640)), "présentation A diapo 18"),
     ("Doc11_A3_fecondation", lambda: slide("s22_1", (410, 110, 1014, 634)), "présentation A diapo 22"),
     ("Doc12_A3_exercice_ABO_rhesus", lambda: ref_clip(33, (20, 200, 580, 724)), "PDF réf. p. 33"),
     ("Doc13_A4_caryotype_homme", lambda: slide("s25_1", (562, 268, 996, 715)), "présentation A diapo 25"),
@@ -79,7 +79,6 @@ DOCS = [
      lambda: white_out(slide("s04_1", (0, 0, 1078, 322)), [(944, 286, 968, 310)]), "présentation A diapo 4"),
     ("Doc15_A4_caryotypes_cellules_meres_gametes", lambda: slide("s29_1", (24, 218, 1000, 779)), "présentation A diapo 29"),
     ("Doc17_A4_caryotypes_chats", lambda: slide("s30_1", (388, 55, 1000, 412)), "présentation A diapo 30"),
-    ("Doc_reponse_A2_brassage_intra_complete", lambda: slide("B105_intra_complete"), "B diapo 105 (corrigé)"),
 ]
 
 if __name__ == "__main__":
