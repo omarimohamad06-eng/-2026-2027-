@@ -105,7 +105,7 @@ for sh in s.shapes:
 mark_new("title", s)
 
 # ------------------------------------------------------------------ Activité 3 : fécondation (Doc 1)
-s = H.doc_slide("1) Passage de l’haploïdie à la diploïdie (Doc 1)", "Doc11_A3_fecondation.png",
+s = H.doc_slide("1) Passage de l’haploïdie à la diploïdie (Doc 1)", "Doc09_A3_fecondation.png",
                 ["En prenant en considération 3 paires de chromosomes, |calculer| le nombre de combinaisons "
                  "possibles lors de la formation des zygotes, puis |représenter| 3 combinaisons.",
                  "Expliquer| pourquoi, en dehors des vrais jumeaux, il est improbable que deux frères et sœurs "
@@ -122,7 +122,7 @@ s = H.text_slide(["1. Pour n paires de chromosomes, chaque parent produit **2ⁿ
 mark_new("a3_doc1", s)
 
 # ------------------------------------------------------------------ Activité 3 : exercice intégré (Doc 2)
-s = H.doc_slide("2) Exercice intégré : groupes sanguins ABO et rhésus (Doc 2)", "Doc12_A3_exercice_ABO_rhesus.png",
+s = H.doc_slide("2) Exercice intégré : groupes sanguins ABO et rhésus (Doc 2)", "Doc10_A3_exercice_ABO_rhesus.png",
                 ["Compléter| le document 2. |Calculer| le nombre de combinaisons de zygotes possibles pour ce couple "
                  "(2n = 46) et la probabilité d’avoir deux enfants identiques (non jumeaux). |Déduire| le rôle de la "
                  "fécondation dans la diversité génétique et le maintien du caryotype."], qsize=14)
@@ -158,12 +158,12 @@ textbox(s, 60000, 600000, 3900000, 2600000,
          ("•", "fixation et étalement sur lame ;"),
          ("•", "coloration (Giemsa) : bandes propres à chaque paire ;"),
          ("•", "photographie et classement par taille et par paire.")], size=14, align="l", space=2)
-p_ = H.picture(s, "Doc13_A4_caryotype_homme.png", 4050000, 560000, H.PANEL_W - 4150000, 2550000)
+p_ = H.picture(s, "Doc11_A4_caryotype_homme.png", 4050000, 560000, H.PANEL_W - 4150000, 2550000)
 H.caption(s, "Fig 1 : caryotype humain réalisé à l’aide d’un logiciel.", 4050000, p_.top + p_.height + 5000,
           H.PANEL_W - 4150000, 11)
 H.question_box(s, ["Décrire| les étapes de réalisation d’un caryotype."], size=15)
 mark_new("a4", s)
-s = H.doc_slide("1) Réalisation d’un caryotype (Doc 1)", "Doc14_A4_caryotypes_cellule_gamete.png",
+s = H.doc_slide("1) Réalisation d’un caryotype (Doc 1)", "Doc12_A4_caryotypes_cellule_gamete.png",
                 ["À partir de la figure 2, |identifier| le caryotype de la cellule-mère M et celui du gamète G, "
                  "|préciser| si G est mâle ou femelle.",
                  "Déduire| la division cellulaire à l’origine du gamète G. |Justifier|."],
@@ -179,6 +179,18 @@ s = H.text_slide(["1. Protocole : prélèvement de cellules, culture, blocage en
                   "**gamète femelle**.",
                   "2. Le nombre de chromosomes passe de 46 à 23 : le gamète G provient de la **méiose**."], size=17)
 mark_new("a4", s)
+s = H.doc_slide("2) Contenu chromosomique des cellules reproductrices (Doc 2)",
+                "Doc13_A4_caryotypes_cellules_meres_gametes.png",
+                ["Comparer| les caryotypes des cellules-mères et ceux des gamètes. Que |déduisez|-vous ?"],
+                cap="Caryotype humain : 22 paires d’autosomes + 1 paire de gonosomes (XX ou XY).")
+mark_new("a4", s)
+s = H.text_slide(["Les cellules-mères contiennent **46 chromosomes (23 paires)** : 2n = 44 A + XX chez la femme, "
+                  "2n = 44 A + XY chez l’homme.",
+                  "Les gamètes contiennent **23 chromosomes** (un seul exemplaire de chaque paire) : un seul type "
+                  "d’ovule (**22 A + X**) et deux types de spermatozoïdes (**22 A + X** ou **22 A + Y**).",
+                  "Déduction : les gamètes sont produits par **méiose**, qui réduit de moitié le nombre de "
+                  "chromosomes (2n → n)."], size=19)
+mark_new("a4", s)
 s = content(); title(s, "3) Nombre de chromosomes chez les diploïdes (Doc 3)")
 rows2 = [["Espèce", "2n", "Espèce", "2n"], ["Homme", "46", "Oignon", "16"], ["Singe", "48", "Pomme de terre", "48"],
          ["Cheval", "64", "Blé", "42"], ["Chien", "78", "Tomate", "24"], ["Lapin", "44", "Pois", "14"],
@@ -191,7 +203,7 @@ for i, row in enumerate(rows2):
         c = t2.cell(i, j); c.text = ""
         add_runs(c.text_frame.paragraphs[0], [(v, "FFFFFF" if i == 0 else "scheme:tx1")], 12, "Cairo")
         c.text_frame.paragraphs[0]._p.get_or_add_pPr().set("algn", "ctr" if j % 2 else "l")
-H.picture(s, "Doc17_A4_caryotypes_chats.png", 3480000, 620000, H.PANEL_W - 3560000, 3350000)
+H.picture(s, "Doc15_A4_caryotypes_chats.png", 3480000, 620000, H.PANEL_W - 3560000, 3350000)
 H.question_box(s, ["Montrer| que le nombre de chromosomes est caractéristique de l’espèce mais n’est pas lié à sa "
                    "complexité, puis |écrire| la formule chromosomique des chats et |identifier| le mâle et la "
                    "femelle. |Justifier|."], size=15)
@@ -208,7 +220,7 @@ mark_new("a4", s)
 # ------------------------------------------------------------------ schéma bilan du chapitre
 s = content()
 textbox(s, 60000, 30000, 4000000, 480000, [[("Schéma bilan", "scheme:dk2")]], size=28, align="l", space=0)
-H.picture(s, "Doc18_schema_bilan.png", 100000, 560000, H.PANEL_W - 200000, H.SH - 640000)
+H.picture(s, "Doc16_schema_bilan.png", 100000, 560000, H.PANEL_W - 200000, H.SH - 640000)
 mark_new("bilan", s)
 
 # ------------------------------------------------------------------ ordre final des diapos
@@ -225,7 +237,7 @@ def sid_of(slide):
 
 
 order = [sid_of(new_slides["title"][0])]
-order += orig[76:110]                                  # 77..110 : chapitre, Act 1, Act 2
+order += [sid for k, sid in enumerate(orig[76:110], 77) if k not in (79, 100)]   # 79 et 100 : hors référence
 order += [orig[110]]                                   # 111 : titre Activité 3
 order += [sid_of(x) for x in new_slides["a3_doc1"]]
 order += [orig[111]]                                   # 112 : « Exercice intégré »
