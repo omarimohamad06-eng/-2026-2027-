@@ -8,7 +8,12 @@ import random
 from anim_lib import (ease, seg, lerp, mix, dna, scissors, plasmid, bacterium, insulin, check, cross,
                       plant_cell, maize, caterpillar, chromosome_tangle,
                       RED, BLUE, NAVY, ORANGE, GENE, DNA_C, GREEN, PURPLE, INS, GREY)
-from anim_frame import render
+import anim_frame
+from anim_frame import render_story
+
+
+def render(*a):
+    return anim_frame.render(*a)
 
 WHITE = (255, 255, 255)
 
@@ -697,8 +702,21 @@ def m5():
     render("anim_mais_5_test_pyrale", APP_M, 5, 5, "Vérification : effet sur la pyrale", ph)
 
 
+def combined():
+    """Un GIF par application : toutes les techniques enchaînées."""
+    global render
+    for name, app, fns in (("gif_insuline_toutes_techniques", APP_I, (i1, i2, i3, i4, i5)),
+                           ("gif_mais_bt_toutes_techniques", APP_M, (m1, m2, m3, m4, m5))):
+        parts = []
+        render = lambda n_, a_, num, total, title, phases: parts.append((num, total, title, phases))
+        for f in fns:
+            f()
+        render = lambda *a: anim_frame.render(*a)
+        render_story(name, app, parts, label="Étape")
+
+
 if __name__ == "__main__":
     import sys
-    todo = sys.argv[1:] or ["i1", "i2", "i3", "i4", "i5", "m1", "m2", "m3", "m4", "m5"]
+    todo = sys.argv[1:] or ["combined"]
     for f in todo:
         globals()[f]()

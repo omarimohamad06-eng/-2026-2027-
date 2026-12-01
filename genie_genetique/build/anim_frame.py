@@ -10,12 +10,12 @@ OUT.mkdir(exist_ok=True)
 FPS_MS, PER_PHASE, HOLD, LAST_HOLD = 70, 16, 2800, 4000
 
 
-def chrome(p, app, num, total, title, caption, phase, nph):
+def chrome(p, app, num, total, title, caption, phase, nph, label="Technique"):
     # bandeau titre
     p.rect(12, 10, W - 12, 52, r=10, fill=BAND)
     p.text(26, 31, app, 20, RED, anchor="lm")
     x = 26 + p.tlen(app, 20) + 8
-    p.text(x, 31, f"Technique {num}/{total} : {title}", 20, BLUE, anchor="lm")
+    p.text(x, 31, f"{label} {num}/{total} : {title}", 20, BLUE, anchor="lm")
     # légende
     p.rect(12, 400, W - 12, 462, r=10, fill=CAPBG)
     p.text(26, 413, f"{phase + 1}.", 18, RED, anchor="lm")
@@ -39,20 +39,27 @@ def chrome(p, app, num, total, title, caption, phase, nph):
 
 
 def render(name, app, num, total, title, phases):
-    """phases : liste de (légende, fonction dessin(p, t_local, phase_index))"""
+    """phases : liste de (légende, fonction dessin(p, t_local))"""
+    return render_story(name, app, [(num, total, title, phases)])
+
+
+def render_story(name, app, parts, label="Technique"):
+    """Un seul GIF enchaînant plusieurs techniques : parts = [(num, total, titre, phases)]"""
     frames, durs, review = [], [], []
-    n = len(phases)
-    for i, (cap, fn) in enumerate(phases):
-        for k in range(PER_PHASE):
-            t = k / (PER_PHASE - 1)
-            p = Pen()
-            fn(p, t)
-            chrome(p, app, num, total, title, cap, i, n)
-            frames.append(p.out())
-            durs.append(FPS_MS)
-            if k in (PER_PHASE // 2, PER_PHASE - 1):
-                review.append(frames[-1])
-        durs[-1] = LAST_HOLD if i == n - 1 else HOLD
+    for j, (num, total, title, phases) in enumerate(parts):
+        n = len(phases)
+        for i, (cap, fn) in enumerate(phases):
+            for k in range(PER_PHASE):
+                t = k / (PER_PHASE - 1)
+                p = Pen()
+                fn(p, t)
+                chrome(p, app, num, total, title, cap, i, n, label)
+                frames.append(p.out())
+                durs.append(FPS_MS)
+                if k in (PER_PHASE // 2, PER_PHASE - 1):
+                    review.append(frames[-1])
+            last = i == n - 1
+            durs[-1] = (LAST_HOLD + (1500 if j == len(parts) - 1 else 0)) if last else HOLD
     pal = [f.convert("P", palette=Image.ADAPTIVE, colors=128, dither=Image.NONE) for f in frames]
     out = OUT / f"{name}.gif"
     pal[0].save(out, save_all=True, append_images=pal[1:], duration=durs, loop=0, optimize=True)
