@@ -78,6 +78,8 @@ DOCS = [
      lambda: white_out(slide("s04_1", (0, 0, 1078, 322)), [(944, 286, 968, 310)]), "présentation A diapo 4 (complément)"),
     ("Doc13_A4_caryotypes_cellules_meres_gametes", lambda: slide("s29_1", (24, 218, 1000, 779)), "présentation A diapo 29 (complément)"),
     ("Doc15_A4_caryotypes_chats", lambda: slide("s30_1", (388, 55, 1000, 412)), "présentation A diapo 30 (complément)"),
+    ("Exercice_A1_bilan_meiose", lambda: Image.open(ROOT / "docs" / "Exercice_A1_bilan_meiose.png").convert("RGB"),
+     "redessiné d'après la leçon (diapo 100)"),
     ("Doc_reponse_A2_brassage_intra_complete", lambda: slide("B105_intra_complete"), "corrigé (leçon diapo 105)"),
 ]
 

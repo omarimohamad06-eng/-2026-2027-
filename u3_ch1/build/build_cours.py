@@ -125,6 +125,19 @@ def mark_new(key, s):
     return s
 
 
+# ------------------------------------------------------------------ Activité 1 : exercice d'application (bilan de la méiose)
+s = H.doc_slide("Exercice d’application : bilan de la méiose", "Exercice_A1_bilan_meiose.png",
+                ["Compléter| le schéma en indiquant le nombre de chromosomes et la quantité d’ADN de chaque cellule, "
+                 "puis |représenter| les chromosomes dans chaque cellule."], qsize=15)
+mark_new("a1_ex", s)
+s = H.content(); H.reponses(s)
+p_ = H.picture(s, "Exercice_A1_bilan_meiose_corrige.png", 120000, 420000, H.PANEL_W - 240000, H.SH - 1000000)
+H.textbox(s, 60000, p_.top + p_.height + 20000, H.PANEL_W - 120000, 500000,
+          ["Après la duplication : 2n = 4 chromosomes à 2 chromatides (2Q) ; après la division réductionnelle : "
+           "n = 2 chromosomes à 2 chromatides (Q) ; gamètes : n = 2 chromosomes à 1 chromatide (Q/2). "
+           "La répartition des chromosomes représentée n’est qu’une des possibilités."], size=12)
+mark_new("a1_ex", s)
+
 # ------------------------------------------------------------------ titre de l'unité
 s = clone(SRC_TITLE, {"Unité II": "Unité III", "SVT - 2024-2025": "SVT - 2026-2027"})
 for sh in s.shapes:
@@ -316,14 +329,19 @@ def sid_of(slide):
 
 
 order = [sid_of(new_slides["title"][0])]
-order += [sid for k, sid in enumerate(orig[76:110], 77) if k not in (79, 100)]   # 79 et 100 : hors référence
+for k, sid in enumerate(orig[76:110], 77):
+    if k in (79, 100):                                 # 79 et 100 : hors référence
+        continue
+    order.append(sid)
+    if k == 99:                                        # après le bilan de l'Activité 1
+        order += [sid_of(x) for x in new_slides["a1_ex"]]
 order += [orig[110]]                                   # 111 : titre Activité 3
 order += [sid_of(x) for x in new_slides["a3_doc1"]]
 order += [orig[111]]                                   # 112 : « Exercice intégré »
 order += [sid_of(x) for x in new_slides["a3_doc2"]]
 order += [sid_of(x) for x in new_slides["a4"]]
 order += [sid_of(x) for x in new_slides["bilan"]]
-added_pos = [order.index(sid_of(x)) + 1 for k in ("a3_doc1", "a3_doc2", "a4", "bilan") for x in new_slides[k]]
+added_pos = [order.index(sid_of(x)) + 1 for k in ("a1_ex", "a3_doc1", "a3_doc2", "a4", "bilan") for x in new_slides[k]]
 keep_ids = set(map(id, order))
 for sid in ids:
     lst.remove(sid)
