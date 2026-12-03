@@ -138,6 +138,37 @@ H.textbox(s, 60000, p_.top + p_.height + 20000, H.PANEL_W - 120000, 500000,
            "La répartition des chromosomes représentée n’est qu’une des possibilités."], size=12)
 mark_new("a1_ex", s)
 
+# ------------------------------------------------------------------ Activité 1 : exercice d'application (phases de la méiose)
+s = H.doc_slide("Exercice d’application : identifier les étapes de la méiose", "Exercice_A1_phases_meiose.png",
+                ["Identifier| la phase représentée par chaque figure, en |justifiant| votre réponse.",
+                 "Préciser| la figure qui ne correspond pas à la méiose, puis |classer| les figures de la méiose dans "
+                 "l’ordre chronologique."],
+                cap="Figures 1 à 5 : schémas de cellules en division (2n = 4).", qsize=15)
+mark_new("a1_ex", s)
+s = H.content(); H.reponses(s)
+H.picture(s, "Exercice_A1_phases_meiose.png", 1500000, 360000, H.PANEL_W - 3000000, 1150000)
+lines = [
+    "**Fig 1 : Prophase I** – cellule diploïde (2n = 4) ; les chromosomes homologues s’apparient et forment des "
+    "tétrades (bivalents).",
+    "**Fig 2 : Anaphase I** – les chromosomes homologues se séparent, sans division du centromère : chaque pôle "
+    "reçoit n = 2 chromosomes à deux chromatides.",
+    "**Fig 3 : Anaphase II** – cellule haploïde (n = 2) ; division du centromère : les chromatides se séparent et "
+    "chaque chromosome fils (à une chromatide) migre vers un pôle.",
+    "**Fig 4 : Métaphase II** – cellule haploïde (n = 2) ; les chromosomes à deux chromatides se placent sur la "
+    "plaque équatoriale.",
+    "**Fig 5 : Anaphase de la mitose** – cellule diploïde (2n = 4) : 4 chromosomes fils migrent vers chaque pôle ; "
+    "cette figure n’appartient pas à la méiose.",
+    "Ordre chronologique des figures de la méiose : **Fig 1 → Fig 2 → Fig 4 → Fig 3**.",
+]
+boxes = []
+y = 1560000
+for k, ln in enumerate(lines):
+    h = 500000 if k < 5 else 330000
+    boxes.append(H.textbox(s, 60000, y, H.PANEL_W - 120000, h, [ln], size=15, align="l", space=0))
+    y += h + 30000
+H.click_appear(s, boxes)
+mark_new("a1_ex", s)
+
 # ------------------------------------------------------------------ titre de l'unité
 s = clone(SRC_TITLE, {"Unité II": "Unité III", "SVT - 2024-2025": "SVT - 2026-2027"})
 for sh in s.shapes:
