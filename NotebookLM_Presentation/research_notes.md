@@ -29,3 +29,7 @@ official page's search snippet. Dates are the post dates shown in search results
 - Audio Overview formats: Deep Dive, Brief, Critique, Debate; Interactive mode ("Join"). https://support.google.com/notebooklm/answer/16212820
 - Privacy: personal content is not used to directly train the models unless you send feedback. Workspace/Education accounts: no human review, no training. https://support.google.com/notebooklm/answer/17004255
 - Free in all Google Workspace for Education editions. https://support.google.com/a/answer/16350447
+
+## Added after video 2
+- Configure Chat (Default / Learning Guide / Custom; response length): https://support.google.com/notebooklm/answer/16179559 , https://blog.google/innovation-and-ai/models-and-research/google-labs/notebooklm-custom-personas-engine-upgrade/
+- Code execution, charts, Excel/PowerPoint/CSV outputs: June 2026 post above (better-research-notebooklm)

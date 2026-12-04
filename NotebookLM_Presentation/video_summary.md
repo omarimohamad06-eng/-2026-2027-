@@ -41,3 +41,21 @@
 4. In **Studio**, click an output, then the pencil/customise button. Choose a format, language and length,
    type a focus prompt, and press **Generate**.
 5. Outputs appear in the Studio list. Open, play, share or download them.
+
+---
+
+# Video 2: "The Only NotebookLM Guide You'll Ever Need" (uploaded file, 15:21, dark theme, notebooks dated Oct 2026)
+Narration not transcribed, for the same reason as above. Frames were taken every 20 s; cropped images are in `screenshots/video2_*.png`.
+
+| ~Time | What the video shows |
+|---|---|
+| 0:00–0:40 | Notebook = a workspace for a job, client or project; ways to add sources (files, website/YouTube, Google Drive, text) |
+| 1:20 | **Configure Chat**: Default / Learning Guide / Custom goal or role, and response length Default / Longer / Shorter |
+| 2:20 | Article on the rebrand: each notebook gets a **secure cloud computer** that writes and runs code; new outputs such as .json and .pptx |
+| 2:40–3:20 | Prompt over a sales spreadsheet produces a **line chart drawn by code**, plus a table with citations |
+| 4:20–5:40 | **Deep Research** from the source search box: a prompt adds 28 web sources |
+| 6:40–8:00 | Studio: Reports marked "New!", Audio (Debate) and Video (Cinematic / Short / Explainer) customise dialogs with **"AI Usage"**, **Generate later / Generate now** and a source picker |
+| 9:00–9:40 | Q&A on a quarterly report, with numbers and citations |
+| 10:40–11:20 | **Mind Map** with a custom topic prompt |
+| 12:20–13:20 | Action items as a table, **exported to Google Sheets** (action-items.xlsx); a 4-slide summary **exported as PowerPoint** (kestrel-board-decisions.pptx, opened in PowerPoint) |
+| 14:00–14:40 | Notebook opened **inside the Gemini app**, with answers citing the notebook ("PDF + 3") |
