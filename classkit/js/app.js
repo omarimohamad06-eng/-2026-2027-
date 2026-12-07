@@ -9,6 +9,8 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const uid = () => Math.random().toString(36).slice(2, 8);
   const today = () => new Date().toISOString().slice(0, 10);
+  // Line icons (lucide shapes), one size and stroke, colour from the text.
+  const ICON = { cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>', x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>' };
 
   // ───────────────────────── state ─────────────────────────
   const blank = () => ({
@@ -182,14 +184,14 @@
   }
 
   function renderWelcome(v) {
-    v.innerHTML = `<div class="panel" style="max-width:720px;margin:30px auto">
-      <h2>Welcome to ClassKit</h2>
-      <p>Start by loading your classes. Your lists stay in this browser only.</p>
+    v.innerHTML = `<div class="panel" style="max-width:720px;margin:32px auto">
+      <h2>Load your classes</h2>
+      <p>Your lists stay in this browser only.</p>
       <div class="row"><button class="btn pri" id="tryfile">Load my 5 classes (roster file)</button>
       <label class="btn">Choose roster / backup file…<input type="file" id="rf" accept=".json" hidden></label></div>
       <p class="small muted">The roster extracted from your PDF is <span class="mono">classkit/private/roster-2026-2027.json</span> (kept out of git so names are never published).</p>
       <h3>…or paste a list from Excel / Massar</h3>
-      <div class="row"><input type="text" id="pcn" placeholder="Class name, e.g. TCS1"></div>
+      <div class="row" style="margin-bottom:8px"><input type="text" id="pcn" placeholder="Class name, e.g. TCS1"></div>
       <textarea id="paste" rows="6" placeholder="1	D151034228	لغمير	محمد	ذكر"></textarea>
       <div class="row" style="margin-top:8px"><button class="btn acc" id="pgo">Add class</button></div></div>`;
     $('#tryfile').onclick = async () => {
@@ -246,7 +248,7 @@
         arrange: 'Tap a student, then tap an empty seat (move) or another student (swap). Tap a seated student then "Unseated" to remove.',
       }[mode]}</p>
       <div class="seats ${S.settings.blurNames ? 'blur' : ''}" style="grid-template-columns:repeat(${c.cols},minmax(0,1fr))">${cells}</div>
-      <div class="front">FRONT OF CLASSROOM</div>
+      <div class="front">Board · front of the classroom</div>
       <div class="panel">
         <div class="row"><strong>Unseated students</strong><span class="spacer"></span><span class="small muted">${unseated.length ? '' : 'All students are seated.'}</span></div>
         <div class="unseated" id="unseated" style="margin-top:8px;min-height:20px">${unseated.map(s => `<div class="seat ${picked === s.id ? 'pick' : ''} ${abs.has(s.id) ? 'abs' : ''}" data-sid="${s.id}"><div class="num">${s.n}</div><div class="nm ar">${esc(name(s))}</div></div>`).join('')}</div>
@@ -366,7 +368,7 @@
     const nCols = 2 + (cb2 ? 2 : 1) + (tr2 ? 2 : 1);
     const nT = nTestsOf(c);
     v.innerHTML = `
-      <div class="row noprint" style="margin-bottom:10px">
+      <div class="row noprint" style="margin-bottom:12px">
         <input type="date" id="date" value="${S.ui.date}">
         <input type="text" id="q" placeholder="Search name or number" style="width:200px">
         <span class="spacer"></span>
@@ -474,10 +476,10 @@
               <label class="f">Correct<select id="cc"><option value="">?</option>${'ABCD'.split('').map(l => `<option ${live.correct === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
             <div class="row" style="margin-top:8px"><select id="cbank" style="flex:1"><option value="">— Banque de questions SVT —</option>${(window.CK_BANKS || []).map(b => `<option value="${b.id}" ${live.bank === b.id ? 'selected' : ''}>${esc(b.level + ' · ' + b.title)} (${b.questions.length})</option>`).join('')}</select>
               <button class="btn sm" id="cnext">Question suivante ▸</button></div>
-            <div class="bigq ar" id="bq"></div><div id="bch" class="ar" style="display:grid;gap:6px;max-width:720px;margin:0 auto 8px;font-size:19px"></div>
+            <div class="bigq ar" id="bq"></div><div id="bch" class="ar" style="display:grid;gap:8px;max-width:720px;margin:0 auto 8px;font-size:20px"></div>
             <div class="scanwrap hidden" id="sw"><video id="vid"></video><canvas id="ov"></canvas></div>
-            <div class="row" style="margin-top:10px">
-              <button class="btn acc" id="cam">📷 Start scanning</button>
+            <div class="row" style="margin-top:12px">
+              <button class="btn acc" id="cam">${ICON.cam}Start scanning</button>
               <button class="btn" id="rev"></button>
               <button class="btn" id="reset">New question</button>
               <span class="spacer"></span>
@@ -495,9 +497,9 @@
             <button class="btn sm" id="pcards">Print ${esc(c.name)} cards</button></div>
             <p class="small muted">Each card is a unique QR code with A/B/C/D on its four sides, the student's number and name. Print once, use all year (laminate if you can).</p></div>
           <div class="panel"><strong>Past questions</strong>
-            <table class="list" style="margin-top:6px"><tbody>${S.cardSessions.filter(x => x.classId === c.id).slice().reverse().slice(0, 15).map(x => {
+            <table class="list" style="margin-top:8px"><tbody>${S.cardSessions.filter(x => x.classId === c.id).slice().reverse().slice(0, 15).map(x => {
               const n = Object.keys(x.answers).length, ok = x.correct ? Object.values(x.answers).filter(a => a === x.correct).length : null;
-              return `<tr><td class="small">${x.date}</td><td class="ar">${esc(x.q || '—')}</td><td>${x.correct || '?'}</td><td>${ok == null || !n ? n : Math.round(ok / n * 100) + '%'}</td><td><button class="btn sm danger" data-del="${x.id}">✕</button></td></tr>`;
+              return `<tr><td class="small">${x.date}</td><td class="ar">${esc(x.q || '—')}</td><td>${x.correct || '?'}</td><td>${ok == null || !n ? n : Math.round(ok / n * 100) + '%'}</td><td><button class="btn sm danger" data-del="${x.id}" aria-label="Delete result" title="Delete result">${ICON.x}</button></td></tr>`;
             }).join('') || '<tr><td class="muted">None yet</td></tr>'}</tbody></table></div>
         </div>
       </div>`;
@@ -532,7 +534,7 @@
     };
     $('#cam').onclick = async () => {
       const btn = $('#cam');
-      if (scan) { stopScan(); $('#sw').classList.add('hidden'); btn.textContent = '📷 Start scanning'; btn.className = 'btn acc'; return; }
+      if (scan) { stopScan(); $('#sw').classList.add('hidden'); btn.innerHTML = ICON.cam + 'Start scanning'; btn.className = 'btn acc'; return; }
       const map = cardMap();
       let pending = 0;
       try {
@@ -570,7 +572,7 @@
         return `<div class="${k} ${abs.has(s.id) ? 'absent' : ''}" title="${esc(name(s))}">${s.n}${a && live.reveal ? '<sup>' + a + '</sup>' : ''}</div>`;
       }).join('')}</div>`;
     $('#barPanel').innerHTML = `<strong>Answers</strong>
-      <div class="bars" style="margin-top:10px">${'ABCD'.split('').map(l => `<div class="bar ${live.reveal && live.correct === l ? 'correct' : ''}"><span>${l}</span><span class="t"><i style="width:${live.reveal && total ? counts[l] / total * 100 : 0}%"></i></span><span>${live.reveal ? counts[l] : '·'}</span></div>`).join('')}</div>
+      <div class="bars" style="margin-top:12px">${'ABCD'.split('').map(l => `<div class="bar ${live.reveal && live.correct === l ? 'correct' : ''}"><span>${l}</span><span class="t"><i style="width:${live.reveal && total ? counts[l] / total * 100 : 0}%"></i></span><span>${live.reveal ? counts[l] : '·'}</span></div>`).join('')}</div>
       ${live.reveal && live.correct && total ? `<p><b>${Math.round(counts[live.correct] / total * 100)}%</b> correct</p>` : '<p class="small muted">Results stay hidden until you press Reveal, so the class cannot copy from the screen.</p>'}`;
   }
 
@@ -688,7 +690,7 @@
       const guard = q.aiGuard ? CK.AI_GUARD[q.aiGuard] : '';
       printWindow(q.title, `@page{size:A4;margin:16mm} .qq{margin:0 0 14px;page-break-inside:avoid}.g{font-size:7.5pt;color:#777;margin-top:3px}h1{font-size:18pt}`,
         `<h1>${esc(q.title)}</h1><p>Name: ____________________ &nbsp; Class: ________ &nbsp; No.: ____</p>` +
-        q.questions.map((x, i) => `<div class="qq"><b>${i + 1}. <span class="ar">${esc(x.q)}</span></b><br>${x.c.map((o, j) => `<span style="margin-inline-end:22px">☐ ${'abcd'[j] || j + 1}) <span class="ar">${esc(o)}</span></span>`).join(' ')}${guard ? `<div class="g">${guard}</div>` : ''}</div>`).join(''));
+        q.questions.map((x, i) => `<div class="qq"><b>${i + 1}. <span class="ar">${esc(x.q)}</span></b><br>${x.c.map((o, j) => `<span style="margin-inline-end:24px">☐ ${'abcd'[j] || j + 1}) <span class="ar">${esc(o)}</span></span>`).join(' ')}${guard ? `<div class="g">${guard}</div>` : ''}</div>`).join(''));
     };
   }
   function quizResults(q) {
@@ -696,13 +698,13 @@
     const res = (S.quizResults[q.id] = S.quizResults[q.id] || {});
     const draw = () => `<h3>${esc(q.title)} · results</h3>
       <div class="scanwrap hidden" id="rsw"><video id="rvid"></video><canvas id="rov"></canvas></div>
-      <div class="row" style="margin:8px 0"><button class="btn acc" id="rcam">${scan ? 'Stop camera' : '📷 Scan result codes'}</button>
+      <div class="row" style="margin:8px 0"><button class="btn acc" id="rcam">${scan ? 'Stop camera' : ICON.cam + 'Scan result codes'}</button>
         <input type="text" id="rcode" class="mono" placeholder="or type code" style="width:150px"><button class="btn" id="radd">Add</button></div>
       <table class="list"><tbody>${c.students.map(s => {
         const r = res[s.id];
         return `<tr><td>${s.n}</td><td class="ar">${esc(name(s))}</td><td>${r ? `<b>${fmt(r.score)}</b>/${q.outOf}` : '—'}</td><td>${r ? (r.status === 'done' ? '<span class="pill ok">finished</span>' : r.status === 'timeup' ? '<span class="pill warn">time up</span>' : `<span class="pill bad">removed${r.reason ? ': ' + esc(r.reason) : ''}</span>`) : '<span class="pill">no result</span>'}</td></tr>`;
       }).join('')}</tbody></table>
-      <div class="row" style="margin-top:10px"><label class="small row">Copy scores into <select id="rto"><option value="">—</option>${Array.from({ length: nTestsOf(c) }, (_, i) => `<option value="t${i + 1}">Contrôle ${i + 1}</option>`).join('')}</select></label><button class="btn sm" id="rcopy">Copy</button><span class="spacer"></span><button class="btn pri" id="rx">Close</button></div>`;
+      <div class="row" style="margin-top:12px"><label class="small row">Copy scores into <select id="rto"><option value="">—</option>${Array.from({ length: nTestsOf(c) }, (_, i) => `<option value="t${i + 1}">Contrôle ${i + 1}</option>`).join('')}</select></label><button class="btn sm" id="rcopy">Copy</button><span class="spacer"></span><button class="btn pri" id="rx">Close</button></div>`;
     dialog('', (d, close) => {
       const mount = () => {
         d.innerHTML = draw();
@@ -756,8 +758,8 @@
         <td><input type="text" data-k="last" class="ar" value="${esc(s.last)}"></td><td><input type="text" data-k="first" class="ar" value="${esc(s.first)}"></td>
         <td><select data-k="g"><option value="M" ${s.g !== 'F' ? 'selected' : ''}>Boy</option><option value="F" ${s.g === 'F' ? 'selected' : ''}>Girl</option></select></td>
         <td class="mono small">${esc(s.code)}</td><td class="mono"><b>${s.pin}</b></td><td>${s.card}</td>
-        <td class="row"><button class="btn sm" data-pin>New PIN</button><button class="btn sm danger" data-del>✕</button></td></tr>`).join('')}</tbody></table></div>
-      <div class="panel"><strong>Add students from Excel / Massar</strong><textarea id="paste" rows="4" placeholder="37	D148099972	تقريوت	نورالدين	ذكر"></textarea><div class="row" style="margin-top:6px"><button class="btn sm acc" id="pgo">Add</button></div></div>`;
+        <td class="row"><button class="btn sm" data-pin>New PIN</button><button class="btn sm danger" data-del aria-label="Delete student" title="Delete student">${ICON.x}</button></td></tr>`).join('')}</tbody></table></div>
+      <div class="panel"><strong>Add students from Excel / Massar</strong><textarea id="paste" rows="4" placeholder="37	D148099972	تقريوت	نورالدين	ذكر"></textarea><div class="row" style="margin-top:8px"><button class="btn sm acc" id="pgo">Add</button></div></div>`;
     const tb = $('tbody', v);
     tb.addEventListener('change', e => {
       const s = stuById(e.target.closest('tr').dataset.sid), k = e.target.dataset.k;
@@ -833,7 +835,7 @@
       <div class="panel small"><b>Links to share with students:</b> ${portalBase() ? `<a href="${esc(portalBase())}portal.html" target="_blank">${esc(portalBase())}portal.html</a> (grades) · <a href="${esc(portalBase())}quiz.html" target="_blank">${esc(portalBase())}quiz.html</a> (quiz)` : 'set the public address above.'}</div>`;
     const prog = (i, n) => { $('#prog').textContent = `Encrypting ${i}/${n}…`; };
     $('#dl').onclick = async () => {
-      const b = await buildBundle(prog); download('portal.json', JSON.stringify(b)); S.published = Date.now(); save(); $('#prog').textContent = 'Done ✓';
+      const b = await buildBundle(prog); download('portal.json', JSON.stringify(b)); S.published = Date.now(); save(); $('#prog').textContent = 'Downloaded';
     };
     $('#gsave').onclick = () => {
       Object.assign(gh, { owner: $('#go').value.trim(), repo: $('#gr').value.trim(), branch: $('#gb').value.trim(), path: $('#gp').value.trim() || 'classkit/data/portal.json', token: $('#gt').value.trim() });
@@ -852,7 +854,7 @@
         if (gh.branch) body.branch = gh.branch;
         const r = await fetch(api, { method: 'PUT', headers, body: JSON.stringify(body) });
         if (!r.ok) throw new Error((await r.json()).message || r.status);
-        S.published = Date.now(); save(); $('#prog').textContent = 'Published ✓ (live in about a minute)';
+        S.published = Date.now(); save(); $('#prog').textContent = 'Published, live in about a minute';
       } catch (e) { $('#prog').textContent = 'Failed: ' + e.message; }
     };
   }

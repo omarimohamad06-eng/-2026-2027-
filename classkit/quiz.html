@@ -5,51 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="google" content="notranslate">
 <title>Quiz — ClassKit</title>
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#171614">
 <link rel="icon" href="img/logo-tile.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/ck.css?v=20261124b">
+<link rel="stylesheet" href="css/ck.css?v=20261207">
 <style>
-  :root{--qbg:#0f172a;--qcard:#151515;--qline:#2a2f3a}
-  body{background:var(--qbg);color:#e5e7eb;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-  main{max-width:560px;padding:18px}
-  .qc{background:var(--qcard);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-  .qc h2{color:#fff}
-  input,select{background:#0b1220!important;border-color:var(--qline)!important;color:#fff!important;width:100%;padding:11px!important;border-radius:11px!important}
-  label.f{color:#9ca3af}
-  .go{width:100%;padding:14px;border-radius:14px;border:0;background:#3b82f6;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
+  /* dark version of the same paper-and-ink ramp: warm graphite, ballpoint blue */
+  :root{--qbg:#171614;--qcard:#211f1c;--qraise:#2a2824;--qline:rgba(245,241,232,.1);--qtext:#f2efe8;--qmuted:#a29c91;--qacc:#7f9be6;--qok:#7cc49a;--qbad:#ec8a80;color-scheme:dark}
+  body{background:var(--qbg);color:var(--qtext);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  main{max-width:560px;padding:16px}
+  .qc{background:var(--qcard);border:1px solid var(--qline);border-radius:var(--r);padding:20px;margin:16px 0}
+  .qc h2{color:var(--qtext)}
+  input,select{background:var(--qbg)!important;border-color:var(--qline)!important;color:var(--qtext)!important;width:100%;height:44px!important;padding:0 12px!important;border-radius:var(--r-ctl)!important}
+  label.f{color:var(--qmuted)}
+  label.f > *{color:var(--qtext)}
+  .go{width:100%;height:48px;border-radius:var(--r-card);border:0;background:var(--qtext);color:var(--qbg);font-weight:600;font-size:16px;cursor:pointer;margin-top:16px;transition:opacity .15s var(--ease),transform .15s var(--ease)}
+  .go:active:not(:disabled){transform:scale(.98)}
   .go:disabled{opacity:.4}
-  .opt{display:block;width:100%;text-align:start;padding:14px 14px;margin:9px 0;border-radius:13px;border:1.5px solid var(--qline);background:#1b1f27;color:#fff;font-size:16px;cursor:pointer}
-  .opt.sel{border-color:#3b82f6;background:#172554}
-  .qtext{font-size:19px;font-weight:700;color:#fff;margin:6px 0 12px}
-  .guard{font-size:9px;color:#6b7280;margin-top:10px;line-height:1.3}
-  .bar{height:6px;background:#1f2937;border-radius:4px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:#3b82f6}
-  .top2{display:flex;justify-content:space-between;color:#9ca3af;font-size:13px;font-weight:700}
-  .icon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:30px;background:#2b2020}
+  .opt{display:block;width:100%;text-align:start;padding:12px 16px;min-height:52px;margin:8px 0;border-radius:var(--r-card);border:1px solid var(--qline);background:var(--qraise);color:var(--qtext);font-size:16px;cursor:pointer}
+  .opt.sel{border-color:var(--qacc);background:#262b3a;box-shadow:inset 0 0 0 1px var(--qacc)}
+  .qtext{font-size:20px;font-weight:500;line-height:1.4;color:var(--qtext);margin:8px 0 12px}
+  .guard{font-size:9px;color:#6f6a62;margin-top:12px;line-height:1.3}
+  .bar{height:4px;background:var(--qraise);border-radius:4px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--qacc)}
+  .top2{display:flex;justify-content:space-between;color:var(--qmuted);font:500 13px var(--mono)}
+  .icon{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:var(--qraise);color:var(--qtext)}
+  .icon svg{width:24px;height:24px}
+  .icon.red{color:var(--qbad)} .icon.green{color:var(--qok)}
   .center{text-align:center}
-  .res{font-size:30px;font-weight:800;color:#fff}
-  .red{color:#ef4444}.green{color:#22c55e}
-  .qr{background:#fff;border-radius:12px;padding:10px;width:220px;margin:12px auto}.qr svg{width:100%;display:block}
-  .code{font:700 13px ui-monospace,monospace;color:#9ca3af;word-break:break-all;text-align:center}
-  .rules li{margin:6px 0}
-  .muted{color:#9ca3af}
+  .res{font:500 32px var(--mono);color:var(--qtext)}
+  .red{color:var(--qbad)}.green{color:var(--qok)}
+  .qr{background:#fff;border-radius:var(--r-card);padding:12px;width:220px;margin:12px auto}.qr svg{width:100%;display:block}
+  .code{font:400 13px var(--mono);color:var(--qmuted);word-break:break-all;text-align:center}
+  .rules li{margin:4px 0}
+  .qc label.f{margin:0 0 12px}
+  .qc p.red{background:rgba(236,138,128,.1);border-radius:var(--r-ctl);padding:8px 12px}
+  .muted{color:var(--qmuted)}
+  a{color:var(--qacc)}
+  .btn{background:var(--qraise);border-color:var(--qline);color:var(--qtext)}
   /* motion */
-  .qc{animation:fadeUp .35s ease both}
-  .opt{transition:border-color .2s,background-color .2s,transform .12s}
+  .qc{animation:fadeUp .25s var(--ease) both}
+  .opt{transition:border-color .15s var(--ease),background-color .15s var(--ease),transform .15s var(--ease)}
   .opt:active{transform:scale(.98)}
-  .opt.sel{animation:popIn .3s ease}
-  .bar i{transition:width .5s ease}
-  .icon{animation:popIn .5s .15s ease both}
-  .qc.out{animation:shake .5s ease}
-  .qmark{width:58px;height:58px;color:#fff;margin:0 auto 6px}
-  .splash{min-height:70vh;display:grid;place-content:center;justify-items:center;color:#fff}
-  .splash .mk{width:110px;height:110px}
-  .splash p{color:#9ca3af;font-weight:600;animation:fadeUp .5s 1s both}
+  .bar i{transition:width .4s var(--ease)}
+  .qmark{width:48px;height:48px;color:var(--qtext);margin:0 auto 8px}
+  .splash{min-height:70vh;display:grid;place-content:center;justify-items:center;color:var(--qtext)}
+  .splash .mk{width:96px;height:96px}
+  .splash p{color:var(--qmuted);font-weight:500;animation:fadeIn .25s 1s var(--ease) both}
 </style>
 </head>
 <body>
 <main id="m"><div class="splash" id="splash"></div></main>
-<script src="vendor/qrcode.js?v=20261124b"></script>
-<script src="js/shared.js?v=20261124b"></script>
+<script src="vendor/qrcode.js?v=20261207"></script>
+<script src="js/shared.js?v=20261207"></script>
 <script>
 (function () {
   'use strict';
@@ -71,8 +77,8 @@
 
   function login(saved, err) {
     m.innerHTML = `<div class="qc ${err ? 'out' : ''}"><div class="qmark">${CK.logo({ draw: !err })}</div><h2 class="center">Quiz</h2>
-      <label class="f">Classe<select id="c">${data.classes.map(c => `<option value="${c.id}" ${saved && saved.c === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label><br>
-      <label class="f">Ton numéro<input type="number" id="n" inputmode="numeric" value="${saved ? saved.n : ''}"></label><br>
+      <label class="f">Classe<select id="c">${data.classes.map(c => `<option value="${c.id}" ${saved && saved.c === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+      <label class="f">Ton numéro<input type="number" id="n" inputmode="numeric" value="${saved ? saved.n : ''}"></label>
       <label class="f">Ton code PIN<input type="text" id="p" autocomplete="off" autocapitalize="characters" value="${saved ? esc(saved.p) : ''}" style="letter-spacing:.2em;text-transform:uppercase"></label>
       ${err ? `<p class="red">${esc(err)}</p>` : ''}
       <button class="go" id="go">Continuer</button></div>`;
@@ -91,7 +97,7 @@
   function pickQuiz(err) {
     const list = data.quizzes.filter(q => q.classIds.includes(me.cls));
     m.innerHTML = `<div class="qc"><div class="muted small">${esc(me.clsName)} · N° ${me.n}</div><h2 class="ar">${esc(me.name)}</h2>
-      ${list.length ? `<label class="f">Quiz<select id="q">${list.map(q => `<option value="${q.id}">${esc(q.title)}</option>`).join('')}</select></label><br>
+      ${list.length ? `<label class="f">Quiz<select id="q">${list.map(q => `<option value="${q.id}">${esc(q.title)}</option>`).join('')}</select></label>
       <label class="f">Code écrit au tableau<input type="text" id="code" autocomplete="off" autocapitalize="characters" style="letter-spacing:.25em;text-transform:uppercase;font-size:20px;text-align:center"></label>
       ${err ? `<p class="red">${esc(err)}</p>` : ''}<button class="go" id="go">Ouvrir le quiz</button>` : '<p class="muted">Aucun quiz n’est ouvert pour ta classe en ce moment.</p>'}</div>`;
     if (!list.length) return;
@@ -234,11 +240,11 @@
     const code = body + '.' + await CK.sign(body, quiz.secret);
     const removed = att.status === 'removed';
     m.innerHTML = `<div class="qc center ${removed ? 'out' : ''}">
-      <div class="icon">${removed ? '🚫' : att.status === 'timeup' ? '⏱' : '✅'}</div>
+      <div class="icon ${removed ? 'red' : att.status === 'timeup' ? '' : 'green'}">${removed ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>' : att.status === 'timeup' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>'}</div>
       <h2 class="${removed ? 'red' : 'green'}">${removed ? 'Exclu du quiz' : att.status === 'timeup' ? 'Temps écoulé' : 'Quiz terminé'}</h2>
       ${removed ? `<p>${REASON_TEXT[att.reason] || ''}</p><p class="muted">Note au moment de l’exclusion :</p>` : '<p class="muted">Ta note :</p>'}
       <div class="res">${fmt(score)} / ${quiz.outOf}</div>
-      <p class="muted small" style="margin-top:14px">Montre ce code à ton professeur</p>
+      <p class="muted small" style="margin-top:16px">Montre ce code à ton professeur</p>
       <div class="qr">${CK.qrSvg(code, { ec: 'M' })}</div>
       <div class="code">${code}</div>
       <p class="small muted ar">${esc(me.name)} · ${esc(me.clsName)} · N° ${me.n}</p></div>`;
