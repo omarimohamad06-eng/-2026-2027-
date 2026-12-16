@@ -13,9 +13,25 @@ const footer = `<div style="width:100%;font-family:'Liberation Serif',serif;font
 
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 760, height: 1100 }, deviceScaleFactor: 3 });
+  const p = await b.newPage({ viewport: { width: 733, height: 1100 }, deviceScaleFactor: 3 });  // 733 px = 194 mm (largeur utile A4)
   await p.goto(HTML, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
+  await p.emulateMedia({ media: 'print' });
+  // Pagination calculée : un bloc (titre d'activité + document + questions) n'est jamais coupé ;
+  // s'il ne tient pas dans la place restante, il commence une nouvelle page.
+  const breaks = await p.evaluate(() => {
+    const PH = 268 * 96 / 25.4;               // hauteur utile d’une page (297 - 13 - 12 mm, moins 4 mm de sécurité)
+    let used = 0, out = [];
+    for (const el of document.body.children) {
+      if (el.classList.contains('pagebreak')) { used = 0; continue; }
+      const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+      const h = r.height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+      if (used > 0 && used + h > PH) { el.style.breakBefore = 'page'; out.push(Math.round(used*25.4/96)+' + '+Math.round(h*25.4/96)+' '+(el.querySelector('.dochead, .ttl, .bilan-h') || el).textContent.slice(0, 30)); used = 0; }
+      used += h;
+    }
+    return out;
+  });
+  console.log('sauts de page :', breaks.length); if (process.env.DEBUG) console.log(breaks.join('\n'));
   await p.pdf({ path: process.argv[2] || path.join(ROOT, '2BAC_SVT_U3_Chapitre_3_Documents.pdf'), format: 'A4', printBackground: true,
     displayHeaderFooter: true, headerTemplate: header, footerTemplate: footer,
     margin: { top: '13mm', bottom: '12mm', left: '8mm', right: '8mm' } });

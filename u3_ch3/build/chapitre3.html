@@ -1,9 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"/>
 <title>2BAC SVT – Unité 3 – Chapitre 3 : documents</title>
-<link rel="stylesheet" href="style.css">
+<link href="style.css" rel="stylesheet"/>
 <style>
   /* Compléments propres au chapitre 3 (mêmes couleurs que style.css) */
   .figrow { display: flex; gap: 2mm; justify-content: center; align-items: flex-end; }
@@ -20,87 +21,421 @@
   .proto li b.n { color: var(--red); }
   .stitle { color: #1aa3c9; font-family: "Jost", sans-serif; font-weight: 500; font-size: 11pt; margin: 0 0 1.2mm; }
   .boxed { border: 1.2px solid #f0a04b; border-radius: 2.5mm; padding: 1mm; background: #fff; }
+  .chain { display: flex; align-items: center; justify-content: center; gap: 0; margin: 1.2mm 0 .3mm; font-size: 9.8pt; }
+  .chain span.bx { border: 1.2px solid #333; background: #fff; padding: .8mm 2mm; text-align: center; line-height: 1.2; }
+  .chain span.ar { color: #1aa3c9; font-size: 13pt; padding: 0 1mm; }
+  .cy { color: #1aa3c9; } .cm { color: #e0218a; }
+  table.dt { border-collapse: collapse; width: 100%; font-size: 9.6pt; break-inside: avoid; background: #fff; }
+  table.dt th { background: #fbe8a8; color: var(--navy); border: 1px solid #555; padding: .7mm 1.5mm; }
+  table.dt td { border: 1px solid #555; padding: .8mm 1.6mm; vertical-align: middle; text-align: left; }
+  table.dt td.c { text-align: center; }
+  .tname { color: #7b2f9e; text-align: center; margin-bottom: .6mm; }
+  .dl { border-bottom: 1px dotted #555; height: 5mm; }
+  .exo { columns: 2; column-gap: 6mm; column-rule: 1px solid #c9b48a; font-size: 10pt; }
+  .exo h3 { font-family: "Jost", sans-serif; font-weight: 600; color: #c4124a; font-size: 12.5pt; margin: 0 0 1.2mm; }
+  .exo .qt { color: #b0306a; margin: 1.6mm 0 .8mm; }
+  .exo .qq { margin: 1.4mm 0 .3mm; }
+  .exo .ch { font-weight: 400; margin: 0 0 .2mm 1mm; }
+  .exo .ch b { color: #e2304a; }
+  .exo ol { margin: .4mm 0; padding-left: 5mm; font-weight: 400; } .exo ol b { font-weight: 700; }
+  .exo li { margin-bottom: .8mm; }
+  .exo .avoid { break-inside: avoid; }
+  .tag { display: inline-block; background: #3f8a45; color: #fff; padding: .3mm 3mm; border-radius: 1mm; }
+  .bilan p { font-weight: 400; } .bilan b.t { color: var(--navy); }
+  .bcard { background: #fff; border: 1.2px solid #e8a774; border-radius: 2mm; padding: 1.2mm 2.5mm; margin-bottom: 1.8mm; font-weight: 400; }
+  .bcard b { color: var(--navy); }
+  .bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; margin-bottom: 1.8mm; }
+  .bhead { background: #e9f1fb; border: 1.2px solid #2f62a8; border-radius: 3mm; text-align: center; padding: .6mm; margin: 0 auto 1mm; width: 72%; }
+  .bcell { background: #fff; border: 1px solid #555; padding: 1.2mm 2mm; display: flex; gap: 2mm; align-items: center; font-weight: 400; }
+  .bcell ul { margin: 0; padding-left: 4mm; flex: 1; } .bcell li { margin-bottom: .6mm; } .bcell li::marker { color: #3aa655; }
+  table.bt { border-collapse: collapse; width: 100%; background: #fff; margin-bottom: 1mm; }
+  table.bt th { border: 1px solid #555; padding: .6mm; }
+  table.bt th.y { background: #fdf6c9; color: #b0302a; } table.bt th.l { background: #e9f1fb; }
+  table.bt td { border: 1px solid #555; padding: 1mm 2mm; font-weight: 400; vertical-align: middle; }
+  table.bt td .in { display: flex; gap: 2mm; align-items: center; } table.bt ul { margin: 0; padding-left: 4mm; flex: 1; }
+  table.bt li::marker { color: #3aa655; }
+  .warn { font-weight: 400; margin: 0 0 1.8mm; } .warn::before { content: "⚠ "; color: #d0021b; font-weight: 700; }
+  .ex { color: var(--blue); font-weight: 700; }
+  .tree { display: flex; flex-direction: column; align-items: center; font-weight: 700; }
+  .tree .n { border: 1.2px solid #333; padding: .8mm 3mm; background: #fff; }
+  .tree .n.y { background: #fdf6c9; } .tree .n.b { background: #dcecf9; }
+  .bar.act { margin-top: 2.5mm; }
+  .q { margin: 1mm 0 1.6mm; } .frame { margin-bottom: 1.4mm; }
+  .dochead.long { font-size: 11.4pt; letter-spacing: -.1pt; }
 </style>
 </head>
 <body>
 <div class="bar chap"><span class="lbl">Chapitre</span><span class="num">3</span><span class="ttl">La génétique humaine</span></div>
-
 <!-- ======================================================= SITUATION DE DÉPART -->
-<div class="frame">
-  <div class="banner">Situation de départ</div>
-  <p class="txt">Il est difficile d’appliquer directement les méthodes expérimentales classiques à l’être humain. Les principales difficultés : <span class="hl">1-</span> durée de génération longue, <span class="hl">2-</span> nombre de descendants limité, <span class="hl">3-</span> contraintes éthiques : on ne peut pas réaliser de croisements contrôlés ni provoquer volontairement des mutations chez l’humain, <span class="hl">4-</span> grande diversité génétique et environnementale, les caractères humains sont souvent influencés par plusieurs gènes et par l’environnement (nutrition, mode de vie, etc.).</p>
-  <div class="figrow">
-    <img src="fig/sit_a_fish.jpg" style="height:47mm">
-    <img src="fig/sit_b_caryotype.jpg" style="height:47mm">
-    <img src="fig/sit_c_logiciel.jpg" style="height:47mm">
-  </div>
-  <div class="cap" style="text-align:justify"><b>Doc 1 :</b> <span class="tagc">a</span> Photographie de chromosomes humains ; chaque point lumineux correspond à l’emplacement d’un gène, identifié par la méthode <b style="color:#1a1a1a">FISH</b> (technique qui utilise des sondes d’ADN marquées par une molécule fluorescente). C’est une méthode plus précise, rapide et sensible que le caryotype classique. <span class="tagc">b</span> Caryotype humain avec l’emplacement de certains gènes connus : <span class="g1">- gène impliqué dans la fabrication du mucus</span>, <span class="g2">- gène impliqué dans la pigmentation de la peau</span>, <span class="g3">- gène impliqué dans le groupe sanguin</span>, <span class="g4">- gène impliqué dans la forme des hématies</span>, <span class="g5">- gène impliqué dans la coagulation du sang</span>, <span class="g6">- gène impliqué dans les caractères sexuels masculins</span>. <span class="tagc">c</span> Réalisation d’un caryotype humain à l’aide d’un logiciel informatique.</div>
-
-  <div class="row" style="margin-top:2mm">
-    <figure class="nob" style="flex:0 0 52mm"><img src="fig/sit_muco.jpg" style="width:52mm"></figure>
-    <p class="txt" style="flex:1;margin:0"><span class="hl">Doc 2 :</span> <u>La mucoviscidose</u> est une maladie héréditaire qui touche principalement les poumons et le tube digestif. Elle est liée à une anomalie du gène qui code pour la protéine CFTR. Normalement, le corps humain produit un mucus fluide pour humidifier les organes. Il est sécrété par les cellules de revêtement, comme les bronches, le tube digestif ou les canaux du pancréas. Dans la mucoviscidose, suite aux dysfonctionnements de la protéine CFTR, ce mucus est anormalement épais et collant. Il s’accumule alors à divers endroits de l’organisme et finit par obstruer les voies et canaux.</p>
-  </div>
-  <div class="row" style="margin-bottom:0">
-    <div class="txt" style="flex:1;margin:0"><p style="margin:0"><span class="hl">Doc 3 :</span> <u>Le daltonisme</u> : le test chromatique d’Ishihara est un test pour déceler les déficiences des teintes rouge et verte. Par exemple, le chiffre « 12 » devrait être clairement visible par des observateurs ayant une vision normale des couleurs, mais cette seule planche ne suffit pas à détecter la majorité des daltonismes dits rouge-vert.</p>
-      <div style="text-align:center;margin-top:.8mm"><img src="fig/sit_ishihara.jpg" style="height:12mm"></div></div>
-    <p class="txt" style="flex:1;margin:0"><span class="hl">Doc 4 :</span> <u>Le syndrome de Turner</u> est une maladie rare causée par une anomalie des chromosomes sexuels : les filles naissent avec une absence totale ou partielle d’un des deux chromosomes X. <u>Le syndrome de Klinefelter</u> est une maladie qui se caractérise chez l’homme par un chromosome sexuel X supplémentaire.</p>
-  </div>
+<div class="keep"><div class="frame">
+<div class="banner">Situation de départ</div>
+<p class="txt">Il est difficile d’appliquer directement les méthodes expérimentales classiques à l’être humain. Les principales difficultés : <span class="hl">1-</span> durée de génération longue, <span class="hl">2-</span> nombre de descendants limité, <span class="hl">3-</span> contraintes éthiques : on ne peut pas réaliser de croisements contrôlés ni provoquer volontairement des mutations chez l’humain, <span class="hl">4-</span> grande diversité génétique et environnementale, les caractères humains sont souvent influencés par plusieurs gènes et par l’environnement (nutrition, mode de vie, etc.).</p>
+<div class="figrow">
+<img src="fig/sit_a_fish.jpg" style="height:47mm"/>
+<img src="fig/sit_b_caryotype.jpg" style="height:47mm"/>
+<img src="fig/sit_c_logiciel.jpg" style="height:47mm"/>
 </div>
-<div class="q"><span class="ql">Question :</span><div class="qb">À partir de l’exploitation des données de la situation, <span class="v">formuler</span> les problèmes scientifiques de ce chapitre.</div></div>
+<div class="cap" style="text-align:justify"><b>Doc 1 :</b> <span class="tagc">a</span> Photographie de chromosomes humains ; chaque point lumineux correspond à l’emplacement d’un gène, identifié par la méthode <b style="color:#1a1a1a">FISH</b> (technique qui utilise des sondes d’ADN marquées par une molécule fluorescente). C’est une méthode plus précise, rapide et sensible que le caryotype classique. <span class="tagc">b</span> Caryotype humain avec l’emplacement de certains gènes connus : <span class="g1">- gène impliqué dans la fabrication du mucus</span>, <span class="g2">- gène impliqué dans la pigmentation de la peau</span>, <span class="g3">- gène impliqué dans le groupe sanguin</span>, <span class="g4">- gène impliqué dans la forme des hématies</span>, <span class="g5">- gène impliqué dans la coagulation du sang</span>, <span class="g6">- gène impliqué dans les caractères sexuels masculins</span>. <span class="tagc">c</span> Réalisation d’un caryotype humain à l’aide d’un logiciel informatique.</div>
+<div class="row" style="margin-top:2mm">
+<figure class="nob" style="flex:0 0 52mm"><img src="fig/sit_muco.jpg" style="width:52mm"/></figure>
+<p class="txt" style="flex:1;margin:0"><span class="hl">Doc 2 :</span> <u>La mucoviscidose</u> est une maladie héréditaire qui touche principalement les poumons et le tube digestif. Elle est liée à une anomalie du gène qui code pour la protéine CFTR. Normalement, le corps humain produit un mucus fluide pour humidifier les organes. Il est sécrété par les cellules de revêtement, comme les bronches, le tube digestif ou les canaux du pancréas. Dans la mucoviscidose, suite aux dysfonctionnements de la protéine CFTR, ce mucus est anormalement épais et collant. Il s’accumule alors à divers endroits de l’organisme et finit par obstruer les voies et canaux.</p>
+</div>
+<div class="row" style="margin-bottom:0">
+<div class="txt" style="flex:1;margin:0"><p style="margin:0"><span class="hl">Doc 3 :</span> <u>Le daltonisme</u> : le test chromatique d’Ishihara est un test pour déceler les déficiences des teintes rouge et verte. Par exemple, le chiffre « 12 » devrait être clairement visible par des observateurs ayant une vision normale des couleurs, mais cette seule planche ne suffit pas à détecter la majorité des daltonismes dits rouge-vert.</p>
+<div style="text-align:center;margin-top:.8mm"><img src="fig/sit_ishihara.jpg" style="height:12mm"/></div></div>
+<p class="txt" style="flex:1;margin:0"><span class="hl">Doc 4 :</span> <u>Le syndrome de Turner</u> est une maladie rare causée par une anomalie des chromosomes sexuels : les filles naissent avec une absence totale ou partielle d’un des deux chromosomes X. <u>Le syndrome de Klinefelter</u> est une maladie qui se caractérise chez l’homme par un chromosome sexuel X supplémentaire.</p>
+</div>
+</div><div class="q"><span class="ql">Question :</span><div class="qb">À partir de l’exploitation des données de la situation, <span class="v">formuler</span> les problèmes scientifiques de ce chapitre.</div></div></div>
 
 <!-- ======================================================= ACTIVITÉ 1 -->
 <div class="pagebreak"></div>
-<div class="bar act"><span class="lbl">Activité</span><span class="num">1</span><span class="ttl">Les moyens utilisés pour l’étude de l’hérédité humaine</span></div>
-<div class="intro">Malgré les contraintes expérimentales et la complexité des caractères, l’étude de la génétique humaine est possible grâce à des méthodes indirectes (arbres généalogiques, études de populations) et des techniques modernes de biologie moléculaire.
-  <div class="pb">Quelles sont les méthodes et les techniques utilisées pour l’étude de l’hérédité humaine ?</div></div>
-<div class="part">A. Les méthodes classiques</div>
 
-<div class="frame">
-  <div class="dochead"><b>Document 1:</b>Le pedigree ou arbre généalogique</div>
-  <div class="row" style="margin:0">
-    <p class="txt" style="flex:0 0 72mm;margin:0">L’arbre généalogique est une représentation graphique : il sert à analyser les schémas d’hérédité génétique et à déterminer comment certains traits ou maladies se transmettent. Il est construit avec des symboles internationaux. Les arbres généalogiques emploient une série de symboles standardisés pour représenter différents individus et leurs caractéristiques génétiques.</p>
-    <figure style="flex:1">
-      <div class="boxed" style="width:100%"><table class="sym"><tr>
-        <td class="s"><svg width="13" height="13"><rect x="1" y="1" width="11" height="11" fill="#fff" stroke="#1f6fb5" stroke-width="1.3"/></svg></td><td>Individu de sexe masculin</td>
-        <td class="s"><svg width="13" height="13"><circle cx="6.5" cy="6.5" r="5.5" fill="#fff" stroke="#e0218a" stroke-width="1.3"/><circle cx="6.5" cy="6.5" r="1.8" fill="#e0218a"/></svg></td><td>Individu de sexe féminin porteur</td></tr>
-       <tr><td class="s"><svg width="13" height="13"><circle cx="6.5" cy="6.5" r="5.5" fill="#fff" stroke="#e0218a" stroke-width="1.3"/></svg></td><td>Individu de sexe féminin</td>
-        <td class="s"><svg width="34" height="13"><rect x="1" y="1" width="11" height="11" fill="#fff" stroke="#1f6fb5" stroke-width="1.3"/><line x1="12" y1="6.5" x2="22" y2="6.5" stroke="#1f6fb5" stroke-width="1.3"/><circle cx="27.5" cy="6.5" r="5.5" fill="#fff" stroke="#e0218a" stroke-width="1.3"/></svg></td><td>Mariage</td></tr>
-       <tr><td class="s"><svg width="13" height="13"><polygon points="6.5,0.8 12.2,6.5 6.5,12.2 0.8,6.5" fill="#fff" stroke="#333" stroke-width="1.2"/></svg></td><td>Individu de sexe inconnu</td>
-        <td class="s"><svg width="34" height="13"><rect x="1" y="1" width="11" height="11" fill="#fff" stroke="#1f6fb5" stroke-width="1.3"/><line x1="12" y1="5" x2="22" y2="5" stroke="#1f6fb5" stroke-width="1.2"/><line x1="12" y1="8" x2="22" y2="8" stroke="#1f6fb5" stroke-width="1.2"/><circle cx="27.5" cy="6.5" r="5.5" fill="#fff" stroke="#e0218a" stroke-width="1.3"/></svg></td><td>Mariage consanguin</td></tr>
-       <tr><td class="s"><svg width="13" height="13"><polygon points="6.5,0.8 12.2,6.5 6.5,12.2 0.8,6.5" fill="#fff" stroke="#333" stroke-width="1.2" stroke-dasharray="1.6 1.4"/></svg></td><td>Grossesse en cours</td>
-        <td class="s"><svg width="34" height="15"><line x1="17" y1="1" x2="8" y2="5" stroke="#1f6fb5" stroke-width="1.2"/><line x1="17" y1="1" x2="26" y2="5" stroke="#1f6fb5" stroke-width="1.2"/><rect x="3" y="5" width="9" height="9" fill="#fff" stroke="#1f6fb5" stroke-width="1.2"/><rect x="22" y="5" width="9" height="9" fill="#fff" stroke="#1f6fb5" stroke-width="1.2"/></svg></td><td>Jumeaux</td></tr>
-       <tr><td class="s"><svg width="30" height="13"><rect x="1" y="1" width="11" height="11" fill="#fff" stroke="#1f6fb5" stroke-width="1.3"/><circle cx="23" cy="6.5" r="5.5" fill="#fff" stroke="#e0218a" stroke-width="1.3"/></svg></td><td>Individus sains</td>
-        <td class="s"><svg width="34" height="15"><line x1="17" y1="1" x2="8" y2="5" stroke="#1f6fb5" stroke-width="1.2"/><line x1="17" y1="1" x2="26" y2="5" stroke="#1f6fb5" stroke-width="1.2"/><line x1="10" y1="4" x2="24" y2="4" stroke="#1f6fb5" stroke-width="1.2"/><rect x="3" y="5" width="9" height="9" fill="#fff" stroke="#1f6fb5" stroke-width="1.2"/><rect x="22" y="5" width="9" height="9" fill="#fff" stroke="#1f6fb5" stroke-width="1.2"/></svg></td><td>Jumeaux monozygotes</td></tr>
-       <tr><td class="s"><svg width="30" height="13"><rect x="1" y="1" width="11" height="11" fill="#1f6fb5"/><circle cx="23" cy="6.5" r="5.5" fill="#e0218a"/></svg></td><td>Individus atteints</td><td></td><td></td></tr>
-       <tr><td class="s"><svg width="30" height="13"><rect x="1" y="1" width="11" height="11" fill="#fff" stroke="#1f6fb5" stroke-width="1.3"/><line x1="1" y1="12" x2="12" y2="1" stroke="#1f6fb5" stroke-width="1.2"/><circle cx="23" cy="6.5" r="5.5" fill="#fff" stroke="#e0218a" stroke-width="1.3"/><line x1="18.5" y1="11" x2="27.5" y2="2" stroke="#e0218a" stroke-width="1.2"/></svg></td><td>Individus décédés</td><td></td><td></td></tr>
-      </table></div>
-      <figcaption>Les symboles utilisés dans un arbre généalogique</figcaption>
-    </figure>
-  </div>
-</div>
-<div class="q"><span class="ql">Question :</span><div class="qb">À l’aide des données du document 1, <span class="v">dégager</span> l’utilité de l’arbre généalogique.</div></div>
 
-<div class="frame">
-  <div class="dochead"><b>Document 2:</b>La réalisation d’un caryotype</div>
-  <div class="stitle">1- Les étapes du protocole d’obtention du caryotype :</div>
-  <div class="row" style="margin:0">
-    <figure style="flex:0 0 54mm"><img src="fig/a1d2_fig1_protocole.jpg" style="width:54mm;border:none"><figcaption><b>Fig 1 :</b> les étapes de la réalisation d’un caryotype au laboratoire.</figcaption></figure>
-    <div style="flex:1;display:flex;flex-direction:column;gap:1.5mm">
-      <div class="txt" style="margin:0"><ol class="proto">
-        <li><b class="n">1-</b> Préparation d’un milieu de culture pour des cellules humaines prélevées chez un donneur (ex : lymphocytes) ;</li>
-        <li><b class="n">2-</b> Mise en culture des cellules pendant quelques dizaines d’heures ;</li>
-        <li><b class="n">3-</b> Blocage des cellules en métaphase afin de pouvoir observer les chromosomes, par la colchicine ;</li>
-        <li><b class="n">4-</b> Choc hypotonique pour faire éclater les cellules et libérer les chromosomes des noyaux, puis fixation et étalement sur lame ;</li>
-        <li><b class="n">5-</b> Pour reconnaître spécifiquement chaque paire chromosomique, on utilise des techniques de marquage particulières qui permettent d’obtenir une coloration inhomogène des chromosomes par le Giemsa et l’apparition de bandes.</li>
-        <li><b class="n">6-</b> Classement et photographie des chromosomes.</li></ol>
-        <p style="margin:.6mm 0 0"><u>Critères de classement des chromosomes</u> : plusieurs critères permettent de reconnaître et de classer les chromosomes : la meilleure façon consiste à les classer par taille et par paire (figs 2 et 3).</p></div>
-      <div class="figrow" style="align-items:flex-start">
-        <figure><img src="fig/a1d2_fig2_caryotype1.jpg" style="height:41mm" class="boxed"><figcaption><b>Fig 2 :</b> caryotype 1</figcaption></figure>
-        <figure><img src="fig/a1d2_fig3_caryotype2.jpg" style="height:41mm" class="boxed"><figcaption><b>Fig 3 :</b> caryotype 2</figcaption></figure>
-      </div>
-    </div>
-  </div>
+
+<div class="keep"><div class="bar act"><span class="lbl">Activité</span><span class="num">1</span><span class="ttl">Les moyens utilisés pour l’étude de l’hérédité humaine</span></div><div class="intro">Malgré les contraintes expérimentales et la complexité des caractères, l’étude de la génétique humaine est possible grâce à des méthodes indirectes (arbres généalogiques, études de populations) et des techniques modernes de biologie moléculaire.
+  <div class="pb">Quelles sont les méthodes et les techniques utilisées pour l’étude de l’hérédité humaine ?</div></div><div class="part">A. Les méthodes classiques</div><div class="frame">
+<div class="dochead"><b>Document 1:</b>Le pedigree ou arbre généalogique</div>
+<div class="row" style="margin:0">
+<p class="txt" style="flex:0 0 72mm;margin:0">L’arbre généalogique est une représentation graphique : il sert à analyser les schémas d’hérédité génétique et à déterminer comment certains traits ou maladies se transmettent. Il est construit avec des symboles internationaux. Les arbres généalogiques emploient une série de symboles standardisés pour représenter différents individus et leurs caractéristiques génétiques.</p>
+<figure style="flex:1">
+<div class="boxed" style="width:100%"><table class="sym"><tr>
+<td class="s"><svg height="13" width="13"><rect fill="#fff" height="11" stroke="#1f6fb5" stroke-width="1.3" width="11" x="1" y="1"></rect></svg></td><td>Individu de sexe masculin</td>
+<td class="s"><svg height="13" width="13"><circle cx="6.5" cy="6.5" fill="#fff" r="5.5" stroke="#e0218a" stroke-width="1.3"></circle><circle cx="6.5" cy="6.5" fill="#e0218a" r="1.8"></circle></svg></td><td>Individu de sexe féminin porteur</td></tr>
+<tr><td class="s"><svg height="13" width="13"><circle cx="6.5" cy="6.5" fill="#fff" r="5.5" stroke="#e0218a" stroke-width="1.3"></circle></svg></td><td>Individu de sexe féminin</td>
+<td class="s"><svg height="13" width="34"><rect fill="#fff" height="11" stroke="#1f6fb5" stroke-width="1.3" width="11" x="1" y="1"></rect><line stroke="#1f6fb5" stroke-width="1.3" x1="12" x2="22" y1="6.5" y2="6.5"></line><circle cx="27.5" cy="6.5" fill="#fff" r="5.5" stroke="#e0218a" stroke-width="1.3"></circle></svg></td><td>Mariage</td></tr>
+<tr><td class="s"><svg height="13" width="13"><polygon fill="#fff" points="6.5,0.8 12.2,6.5 6.5,12.2 0.8,6.5" stroke="#333" stroke-width="1.2"></polygon></svg></td><td>Individu de sexe inconnu</td>
+<td class="s"><svg height="13" width="34"><rect fill="#fff" height="11" stroke="#1f6fb5" stroke-width="1.3" width="11" x="1" y="1"></rect><line stroke="#1f6fb5" stroke-width="1.2" x1="12" x2="22" y1="5" y2="5"></line><line stroke="#1f6fb5" stroke-width="1.2" x1="12" x2="22" y1="8" y2="8"></line><circle cx="27.5" cy="6.5" fill="#fff" r="5.5" stroke="#e0218a" stroke-width="1.3"></circle></svg></td><td>Mariage consanguin</td></tr>
+<tr><td class="s"><svg height="13" width="13"><polygon fill="#fff" points="6.5,0.8 12.2,6.5 6.5,12.2 0.8,6.5" stroke="#333" stroke-dasharray="1.6 1.4" stroke-width="1.2"></polygon></svg></td><td>Grossesse en cours</td>
+<td class="s"><svg height="15" width="34"><line stroke="#1f6fb5" stroke-width="1.2" x1="17" x2="8" y1="1" y2="5"></line><line stroke="#1f6fb5" stroke-width="1.2" x1="17" x2="26" y1="1" y2="5"></line><rect fill="#fff" height="9" stroke="#1f6fb5" stroke-width="1.2" width="9" x="3" y="5"></rect><rect fill="#fff" height="9" stroke="#1f6fb5" stroke-width="1.2" width="9" x="22" y="5"></rect></svg></td><td>Jumeaux</td></tr>
+<tr><td class="s"><svg height="13" width="30"><rect fill="#fff" height="11" stroke="#1f6fb5" stroke-width="1.3" width="11" x="1" y="1"></rect><circle cx="23" cy="6.5" fill="#fff" r="5.5" stroke="#e0218a" stroke-width="1.3"></circle></svg></td><td>Individus sains</td>
+<td class="s"><svg height="15" width="34"><line stroke="#1f6fb5" stroke-width="1.2" x1="17" x2="8" y1="1" y2="5"></line><line stroke="#1f6fb5" stroke-width="1.2" x1="17" x2="26" y1="1" y2="5"></line><line stroke="#1f6fb5" stroke-width="1.2" x1="10" x2="24" y1="4" y2="4"></line><rect fill="#fff" height="9" stroke="#1f6fb5" stroke-width="1.2" width="9" x="3" y="5"></rect><rect fill="#fff" height="9" stroke="#1f6fb5" stroke-width="1.2" width="9" x="22" y="5"></rect></svg></td><td>Jumeaux monozygotes</td></tr>
+<tr><td class="s"><svg height="13" width="30"><rect fill="#1f6fb5" height="11" width="11" x="1" y="1"></rect><circle cx="23" cy="6.5" fill="#e0218a" r="5.5"></circle></svg></td><td>Individus atteints</td><td></td><td></td></tr>
+<tr><td class="s"><svg height="13" width="30"><rect fill="#fff" height="11" stroke="#1f6fb5" stroke-width="1.3" width="11" x="1" y="1"></rect><line stroke="#1f6fb5" stroke-width="1.2" x1="1" x2="12" y1="12" y2="1"></line><circle cx="23" cy="6.5" fill="#fff" r="5.5" stroke="#e0218a" stroke-width="1.3"></circle><line stroke="#e0218a" stroke-width="1.2" x1="18.5" x2="27.5" y1="11" y2="2"></line></svg></td><td>Individus décédés</td><td></td><td></td></tr>
+</table></div>
+<figcaption>Les symboles utilisés dans un arbre généalogique</figcaption>
+</figure>
 </div>
-<div class="q"><span class="ql">Question :</span><div class="qb">En se servant de la fig 1, <span class="v">résumer</span> les étapes du protocole de réalisation d’un caryotype, et <span class="v">identifier</span> à partir des figs 2 et 3 le caryotype de l’homme et celui de la femme. <span class="v">Justifier</span> la réponse.</div></div>
+</div><div class="q"><span class="ql">Question :</span><div class="qb">À l’aide des données du document 1, <span class="v">dégager</span> l’utilité de l’arbre généalogique.</div></div></div>
+
+<div class="keep"><div class="frame">
+<div class="dochead"><b>Document 2:</b>La réalisation d’un caryotype</div>
+<div class="stitle">1- Les étapes du protocole d’obtention du caryotype :</div>
+<div class="row" style="margin:0">
+<figure style="flex:0 0 54mm"><img src="fig/a1d2_fig1_protocole.jpg" style="width:54mm;border:none"/><figcaption><b>Fig 1 :</b> les étapes de la réalisation d’un caryotype au laboratoire.</figcaption></figure>
+<div style="flex:1;display:flex;flex-direction:column;gap:1.5mm">
+<div class="txt" style="margin:0"><ol class="proto">
+<li><b class="n">1-</b> Préparation d’un milieu de culture pour des cellules humaines prélevées chez un donneur (ex : lymphocytes) ;</li>
+<li><b class="n">2-</b> Mise en culture des cellules pendant quelques dizaines d’heures ;</li>
+<li><b class="n">3-</b> Blocage des cellules en métaphase afin de pouvoir observer les chromosomes, par la colchicine ;</li>
+<li><b class="n">4-</b> Choc hypotonique pour faire éclater les cellules et libérer les chromosomes des noyaux, puis fixation et étalement sur lame ;</li>
+<li><b class="n">5-</b> Pour reconnaître spécifiquement chaque paire chromosomique, on utilise des techniques de marquage particulières qui permettent d’obtenir une coloration inhomogène des chromosomes par le Giemsa et l’apparition de bandes.</li>
+<li><b class="n">6-</b> Classement et photographie des chromosomes.</li></ol>
+<p style="margin:.6mm 0 0"><u>Critères de classement des chromosomes</u> : plusieurs critères permettent de reconnaître et de classer les chromosomes : la meilleure façon consiste à les classer par taille et par paire (figs 2 et 3).</p></div>
+<div class="figrow" style="align-items:flex-start">
+<figure><img class="boxed" src="fig/a1d2_fig2_caryotype1.jpg" style="height:41mm"/><figcaption><b>Fig 2 :</b> caryotype 1</figcaption></figure>
+<figure><img class="boxed" src="fig/a1d2_fig3_caryotype2.jpg" style="height:41mm"/><figcaption><b>Fig 3 :</b> caryotype 2</figcaption></figure>
+</div>
+</div>
+</div>
+</div><div class="q"><span class="ql">Question :</span><div class="qb">En se servant de la fig 1, <span class="v">résumer</span> les étapes du protocole de réalisation d’un caryotype, et <span class="v">identifier</span> à partir des figs 2 et 3 le caryotype de l’homme et celui de la femme. <span class="v">Justifier</span> la réponse.</div></div></div>
+
+
+<div class="keep"><div class="part">B. Technique d’électrophorèse</div><div class="frame">
+<div class="dochead"><b>Document 3:</b>Étapes de la séparation des fragments d’ADN</div>
+<p class="txt">L’électrophorèse est une technique qui sépare les constituants d’un mélange (protéines, ADN ou ARN) en fonction de leur taille, de leur charge et de leur forme, grâce à un champ électrique appliqué à un support, <span class="hl">généralement un gel</span>. Les molécules chargées migrent vers le pôle électrique opposé, se séparant dans le gel en fonction de leur vitesse de déplacement (fig 3). Ceci permet de <i>repérer les allèles normaux et les allèles mutés chez un sujet et de préciser son génotype (fig 4) et son phénotype</i>.</p>
+<div class="row">
+<figure style="flex:1"><img src="fig/a1d3_fig1_schema.jpg" style="height:44mm"/><figcaption><b>Fig 1 :</b> schéma de la technique d’électrophorèse.</figcaption></figure>
+<figure style="flex:1"><img src="fig/a1d3_fig2_photo.jpg" style="height:44mm"/><figcaption><b>Fig 2 :</b> chargement des échantillons dans les puits du gel.</figcaption></figure>
+</div>
+<div class="row">
+<figure style="flex:1.45"><img src="fig/a1d3_fig3_etapes.jpg" style="height:58mm"/><figcaption><b>Fig 3 :</b> les étapes de la séparation des fragments d’ADN.</figcaption></figure>
+<figure style="flex:1"><img src="fig/elec_a1d3_fig4.svg" style="width:66mm;border:1px solid #f0a04b"/><figcaption><b>Fig 4 :</b> schéma d’un électrophorégramme d’ADN de 3 membres d’une même famille (allèle normal en bas, allèle muté en haut).</figcaption></figure>
+</div>
+<p class="txt" style="margin:0"><u>Électrophorégramme sur gel d’agarose</u> : représentation visuelle des fragments d’ADN après leur séparation selon leur taille et leur charge, sous l’effet d’un champ électrique.<br/><span class="hl">Données complémentaires :</span> les deux filles S1 et S2 sont atteintes de la maladie ; le garçon S3 est sain.</p>
+</div><div class="q"><span class="ql">Questions :</span><div class="qb"><ol>
+<li>À partir des figs 1 et 2 et du texte, <span class="v">décrire</span> la technique de l’électrophorèse et <span class="v">préciser</span> son rôle, puis <span class="v">dégager</span> de la fig 3 les étapes de la séparation des fragments d’ADN sur gel d’agarose.</li>
+<li>La fig 4 représente l’électrophorégramme de trois membres d’une même famille : deux filles (S1 et S2) et un garçon (S3). <span class="v">Montrer</span>, en <span class="v">justifiant</span>, si l’allèle responsable de cette maladie est dominant ou récessif.</li></ol></div></div></div>
+
+<!-- ======================================================= ACTIVITÉ 2 -->
+
+
+
+
+<div class="keep"><div class="bar act"><span class="lbl">Activité</span><span class="num">2</span><span class="ttl">Les maladies héréditaires non liées aux chromosomes sexuels (autosomiques)</span></div><div class="intro">Les maladies autosomales présentent une transmission indépendante du sexe de l’individu et obéissent aux lois mendéliennes classiques. L’analyse d’un arbre généalogique permet la mise en évidence du mode de transmission d’une maladie héréditaire autosomique.
+  <div class="pb">Quels sont les modes de transmission des maladies héréditaires autosomales ?</div>
+<div class="pb">Comment déterminer si une maladie est liée à un chromosome autosomique dominant ou récessif ?</div></div><div class="part">A. Les maladies autosomiques récessives</div><div class="frame">
+<div class="dochead"><b>Document 1:</b>Mode autosomique récessif : la mucoviscidose</div>
+<div class="row">
+<p class="txt" style="flex:1;margin:0">Dans une famille X, une fillette (fig 1) présente depuis la naissance des difficultés respiratoires et digestives. Les médecins diagnostiquent une <span class="hl">mucoviscidose</span>. C’est une maladie génétique, causée par une mutation du gène, porté par le chromosome 7. Ce gène fabrique la protéine CFTR, qui ne peut plus fonctionner correctement et son rôle est altéré. Ceci entraîne une <i>déshydratation</i> et un <i>épaississement du mucus</i>. Ce mucus épais favorise l’accumulation de micro-organismes et la libération de toxines. L’épaississement du mucus a des conséquences sur plusieurs organes, notamment les poumons (obstruction des bronches, infections, insuffisance respiratoire), le foie, le pancréas, l’intestin et les organes génitaux (infertilité). Pour montrer comment se transmet la mucoviscidose, on se base sur l’observation de l’arbre généalogique d’une famille X touchée (fig 2).</p>
+<figure style="flex:0 0 46mm"><img src="fig/a2d1_fig1_fillette.jpg" style="width:46mm"/><figcaption><b>Fig 1 :</b> une fillette atteinte de mucoviscidose.</figcaption></figure>
+</div>
+<div class="row" style="margin:0;justify-content:center">
+<figure><img class="boxed" src="fig/ped_mucoviscidose.svg" style="width:96mm"/><figcaption><b>Fig 2 :</b> arbre généalogique de la famille X.</figcaption></figure>
+</div>
+</div><div class="q"><span class="ql">Questions :</span><div class="qb"><ol>
+<li><span class="v">Analyser</span> l’arbre généalogique de la famille X, et <span class="v">montrer</span> que la mucoviscidose est une maladie autosomique récessive.</li>
+<li><span class="v">Déterminer</span>, en justifiant, les génotypes des individus : II<sub>3</sub>, II<sub>6</sub>, II<sub>7</sub>, III<sub>3</sub> et III<sub>4</sub> (utiliser les symboles M pour l’allèle sain et m pour l’allèle muté).</li>
+<li><span class="v">Déterminer</span>, à l’aide d’un échiquier de croisement, la probabilité de transmission de cette maladie, et <span class="v">préciser</span> la probabilité d’avoir un nouvel enfant malade pour le couple II<sub>6</sub> – II<sub>7</sub>.</li></ol></div></div></div>
+
+<div class="keep"><div class="frame">
+<div class="dochead"><b>Document 2:</b>Mode autosomique récessif : la phénylcétonurie</div>
+<div class="txt"><p style="margin:0">La phénylcétonurie (PCU) est une maladie héréditaire due à une mutation du gène PAH (situé sur le chromosome 12). Ce gène code pour l’enzyme PAH (phénylalanine hydroxylase), qui transforme la <span class="cy">phénylalanine</span> (acide aminé essentiel qui ne peut pas être produit par l’organisme) en <span class="cm">tyrosine</span>. En cas de <span class="hl">mutation</span>, la phénylalanine (Phé) s’accumule dans le sang, provoquant des troubles neurologiques qui entraînent un retard mental.</p>
+<div class="chain"><span class="bx">Alimentation</span><span class="ar">➜</span><span class="bx cy">Phé</span><span class="ar">➜</span><span class="bx">En absence de la PAH, la Phé<br/>ne se transforme pas en <span class="cm">Tyr</span></span><span class="ar">➜</span><span class="bx">↗ de la Phé plasmatique<br/>puis cérébrale</span><span class="ar">➜</span><span class="bx">Retard mental</span></div></div>
+
+<div class="row" style="margin:0;align-items:flex-end">
+<p class="txt" style="flex:0 0 36mm;margin:0;align-self:center;text-align:left">La fig 1 montre les symptômes chez un nourrisson, et la fig 2 représente le pedigree d’une famille G dont certains membres sont malades.</p>
+<figure style="flex:0 0 38mm"><img src="fig/a2d2_fig1_symptomes.jpg" style="width:38mm"/><figcaption><b>Fig 1 :</b> symptômes chez un nourrisson.</figcaption></figure>
+<figure style="flex:1"><img class="boxed" src="fig/ped_pcu.svg" style="width:92mm"/><figcaption><b>Fig 2 :</b> arbre généalogique d’une famille G.</figcaption></figure>
+</div>
+</div><div class="q"><span class="ql">Questions :</span><div class="qb"><ol>
+<li><span class="v">Dégager</span> de la fig 1 quatre symptômes de la phénylcétonurie (PCU) chez le nourrisson, et à partir de la fig 2 <span class="v">montrer</span> que la phénylcétonurie est une maladie autosomique récessive.</li>
+<li><span class="v">Déterminer</span>, en <span class="v">justifiant</span>, les génotypes des individus : II<sub>3</sub>, II<sub>5</sub>, III<sub>8</sub>, III<sub>12</sub>, III<sub>16</sub>, IV<sub>18</sub> et IV<sub>20</sub> (utiliser les symboles S pour l’allèle sain et s pour l’allèle muté).</li>
+<li><span class="v">Expliquer</span> la fréquence élevée de la maladie dans la génération IV, puis <span class="v">déterminer</span> la probabilité, pour le couple III<sub>9</sub> – III<sub>10</sub>, d’avoir un enfant atteint de phénylcétonurie.</li></ol></div></div></div>
+
+<div class="keep"><div class="frame">
+<div class="dochead"><b>Document 3:</b>Mode autosomique dominant : la chorée de Huntington (CH)</div>
+<p class="txt">La maladie de Huntington est due à la mutation du gène codant pour une protéine nommée huntingtine (HTT) situé sur le chromosome <span class="hl">4</span>. Elle peut se manifester dès la naissance, bien que les symptômes apparaissent le plus souvent entre 35 et 50 ans avec des troubles du contrôle des gestes à cause de la dégénérescence de certains neurones. La maladie évolue sur une période de 10 à 20 ans, privant progressivement les malades de leur autonomie physique et mentale.</p>
+<div class="row" style="margin:0;align-items:flex-end">
+<figure style="flex:0 0 40mm"><img src="fig/a2d3_fig1_homme.jpg" style="width:40mm"/><figcaption><b>Fig 1 :</b> un homme atteint de la chorée de Huntington.</figcaption></figure>
+<figure style="flex:1"><img class="boxed" src="fig/ped_huntington.svg" style="width:78mm"/><figcaption><b>Fig 2 :</b> arbre généalogique d’une famille malade.</figcaption></figure>
+</div>
+</div><div class="q"><span class="ql">Questions :</span><div class="qb"><ol>
+<li>À l’aide de l’analyse de l’arbre généalogique, <span class="v">montrer</span> le mode de transmission de la chorée de Huntington.</li>
+<li><span class="v">Déterminer</span> les génotypes des individus : I<sub>1</sub>, II<sub>2</sub>, III<sub>3</sub> et IV<sub>2</sub> (utiliser les symboles h pour l’allèle normal et H pour l’allèle responsable de la maladie).</li>
+<li><span class="v">Calculer</span> le risque pour le couple IV<sub>1</sub> – IV<sub>2</sub> d’avoir un enfant malade.</li></ol></div></div></div>
+
+<!-- ======================================================= ACTIVITÉ 3 -->
+
+
+
+
+<div class="keep"><div class="bar act"><span class="lbl">Activité</span><span class="num">3</span><span class="ttl">Les maladies héréditaires liées aux chromosomes sexuels (gonosomiques)</span></div><div class="intro">Après avoir étudié les maladies héréditaires non liées au sexe (autosomales), il est important de s’intéresser à celles liées au sexe (les gènes responsables sont situés sur les chromosomes sexuels X ou Y).
+  <div class="pb">Quels sont les modes de transmission des maladies héréditaires liées aux chromosomes sexuels X ou Y ?</div>
+<div class="pb">Comment déterminer si une maladie est liée à un chromosome sexuel X ou Y ?</div></div><div class="part">A. Les maladies gonosomiques récessives</div><div class="frame">
+<div class="dochead"><b>Document 1:</b>Transmission d’une maladie récessive liée au chromosome X : le daltonisme</div>
+<div class="row">
+<p class="txt" style="flex:1;margin:0"><span class="hl">Le daltonisme</span> touche plus les hommes que les femmes ; les hommes ne possèdent qu’un seul chromosome X. Or les gènes permettant de produire les pigments des cônes R et V sont portés par le chromosome sexuel <span class="hl">X</span> et le gène induisant le daltonisme est <span class="hl">récessif</span>. Si la mère est daltonienne, alors ses 2 chromosomes X sont touchés. Elle transmet donc forcément un chromosome X touché à ses enfants. Ce sont majoritairement les garçons qui subissent le daltonisme, car ce sont les femmes qui le transmettent. Une fille, quant à elle, est daltonienne si sa mère est porteuse et son père daltonien (cas 1, probabilité de transmission 50 %) ou si sa mère et son père sont daltoniens (cas 2, probabilité 100 %).</p>
+<figure style="flex:0 0 66mm"><img src="fig/a3d1_fig1_transmission.jpg" style="width:66mm"/><figcaption><b>Fig 1 :</b> exemple de transmission du daltonisme.</figcaption></figure>
+</div>
+<p class="txt">La fig 2 représente le pedigree d’une famille atteinte de daltonisme. La femme II<sub>4</sub> est inquiète quant à l’état de santé de son futur enfant, elle consulte son médecin. Afin d’identifier les allèles malades et sains, le médecin réalise l’électrophorèse de l’ADN correspondant au gène de la maladie de certains membres de la famille. Les résultats sont représentés par la fig 3.</p>
+<div class="row" style="margin:0;align-items:flex-end">
+<figure style="flex:1"><img class="boxed" src="fig/ped_daltonisme.svg" style="width:80mm"/><figcaption><b>Fig 2 :</b> pedigree d’une famille atteinte du daltonisme.</figcaption></figure>
+<figure style="flex:1"><img class="boxed" src="fig/elec_a3d1_fig3.svg" style="width:84mm"/><figcaption><b>Fig 3 :</b> séparation et identification des allèles par électrophorèse.</figcaption></figure>
+</div>
+</div><div class="q"><span class="ql">Questions :</span><div class="qb"><ol>
+<li>À partir des figs 1 et 2, <span class="v">montrer</span> que le daltonisme est une maladie récessive liée au chromosome X.</li>
+<li>À l’aide de la fig 2, <span class="v">donner</span> les génotypes des individus : I<sub>1</sub>, I<sub>2</sub>, II<sub>2</sub> et II<sub>4</sub> (utiliser D pour l’allèle dominant et d pour l’allèle récessif).</li>
+<li><span class="v">Identifier</span> parmi les allèles a<sub>1</sub> et a<sub>2</sub> de la fig 3 l’allèle responsable de la maladie. <span class="v">Justifier</span> la réponse.</li>
+<li><span class="v">Déterminer</span> le sexe, le phénotype et le génotype du fœtus.</li></ol></div></div></div>
+
+<div class="keep"><div class="frame">
+<div class="dochead"><b>Document 2:</b>Transmission d’une maladie récessive liée au chromosome X : l’hémophilie</div>
+<div class="row" style="margin:0;align-items:center"><p class="txt" style="flex:1;margin:0">L’hémophilie est une maladie héréditaire qui se manifeste par une absence de la coagulation du sang. La moindre blessure peut provoquer une hémorragie chez un sujet hémophile. L’arbre généalogique suivant représente une famille (P) dont certains membres sont atteints d’hémophilie.</p>
+<figure style="flex:0 0 74mm"><img class="boxed" src="fig/ped_hemophilie.svg" style="width:74mm"/></figure></div>
+</div><div class="q"><span class="ql">Questions :</span><div class="qb"><ol>
+<li><span class="v">Analyser</span> l’arbre généalogique de la famille (P), et <span class="v">montrer</span> que l’hémophilie est une maladie récessive liée au chromosome X (utiliser H pour l’allèle normal et h pour l’allèle responsable de la maladie).</li>
+<li><span class="v">Montrer</span> que la mère II<sub>2</sub>, à phénotype normal, est conductrice de la maladie.</li>
+<li><span class="v">Déterminer</span>, en <span class="v">justifiant</span>, les génotypes des personnes I<sub>1</sub>, I<sub>2</sub>, II<sub>3</sub> et II<sub>4</sub>, puis <span class="v">déterminer</span> la probabilité pour que les filles du couple II<sub>1</sub> – II<sub>2</sub> soient hémophiles.</li></ol></div></div></div>
+
+
+<div class="keep"><div class="part">B. Les maladies gonosomiques dominantes</div><div class="frame">
+<div class="dochead long"><b>Document 3:</b>Transmission d’une maladie dominante liée au chromosome X : le rachitisme vitamino-résistant</div>
+<div class="row" style="margin:0;align-items:center">
+<p class="txt" style="flex:1;margin:0">Le rachitisme vitamino-résistant est une maladie héréditaire marquée par un défaut de minéralisation du tissu osseux, qui affecte la rigidité du squelette. La figure ci-contre représente l’arbre généalogique d’une famille dont certains individus sont atteints de cette maladie.</p>
+<figure style="flex:0 0 68mm"><img class="boxed" src="fig/ped_rachitisme.svg" style="width:68mm"/></figure>
+</div>
+</div><div class="q"><span class="ql">Questions :</span><div class="qb"><ol>
+<li><span class="v">Montrer</span> que le rachitisme vitamino-résistant est une maladie dominante et liée au sexe.</li>
+<li><span class="v">Donner</span> les génotypes des individus I<sub>1</sub>, I<sub>2</sub>, II<sub>4</sub>, III<sub>6</sub> et IV<sub>5</sub>. <span class="v">Justifier</span> la réponse (utiliser R pour l’allèle dominant et r pour l’allèle récessif).</li>
+<li><span class="v">Déterminer</span> la probabilité pour que l’enfant à naître du couple IV<sub>1</sub> – IV<sub>2</sub> soit atteint du rachitisme.</li></ol></div></div></div>
+
+<div class="keep"><div class="frame">
+<div class="dochead long"><b>Document 4:</b>Transmission d’une maladie dominante liée au chromosome Y : l’hypertrichose auriculaire</div>
+
+<div class="row" style="margin:0;align-items:flex-end">
+<p class="txt" style="flex:1;margin:0;align-self:center">L’hypertrichose auriculaire est une hyperpilosité anormalement abondante sur les oreilles (fig 1). La fig 2 représente l’arbre généalogique d’une famille (F) dont certains membres portent ce caractère.</p>
+<figure style="flex:0 0 27mm"><img src="fig/a3d4_fig1_homme.jpg" style="width:27mm"/><figcaption><b>Fig 1 :</b> un homme atteint d’hypertrichose.</figcaption></figure>
+<figure style="flex:0 0 78mm"><img class="boxed" src="fig/ped_hypertrichose.svg" style="width:78mm"/><figcaption><b>Fig 2 :</b> arbre généalogique d’une famille F.</figcaption></figure>
+</div>
+</div><div class="q"><span class="ql">Questions :</span><div class="qb"><ol>
+<li><span class="v">Montrer</span> que le gène responsable de cette anomalie est porté par le chromosome Y.</li>
+<li><span class="v">Donner</span> le génotype des individus porteurs de cette anomalie et des individus qui ne la présentent pas (utiliser P pour l’allèle « présence de poils aux oreilles » et N pour l’allèle « normal »).</li>
+<li><span class="v">Montrer</span> qu’il est impossible de déterminer la relation de dominance entre les deux allèles de ce gène.</li></ol></div></div></div>
+
+<!-- ======================================================= ACTIVITÉ 4 -->
+
+
+
+
+<div class="keep"><div class="bar act"><span class="lbl">Activité</span><span class="num">4</span><span class="ttl">Les anomalies chromosomiques en rapport avec le nombre des chromosomes et leurs conséquences</span></div><div class="intro">Les anomalies de nombre de chromosomes (aneuploïdie) sont causées par une mauvaise séparation des chromosomes lors de la division cellulaire, entraînant un chromosome en plus (trisomie) ou en moins (monosomie). Les plus courantes sont la trisomie 21, la trisomie 18, la trisomie 13, le syndrome de Turner (monosomie X) et le syndrome de Klinefelter (XXY).
+  <div class="pb">Quelles sont les caractéristiques et les conséquences de ces anomalies chromosomiques ?</div>
+<div class="pb">Comment explique-t-on leur apparition chez certains individus ?</div></div><div class="part">A. Anomalie du nombre d’autosomes : syndrome de Down ou trisomie 21</div><div class="frame">
+<div class="dochead"><b>Document 1:</b>Caractéristiques et caryotype des personnes atteintes</div>
+<div class="row">
+<div style="flex:1">
+<table class="dt"><tr><th>Caractéristiques morphologiques</th><th>Caractéristiques cognitives et développementales</th></tr>
+<tr><td style="vertical-align:top;font-weight:400">- Petite taille, visage arrondi (fig 3), cou court ;<br/>- Hypotonie musculaire : muscles mous, surtout à la naissance ;<br/>- Main large avec un pli palmaire unique, doigts courts (fig 1).</td>
+<td style="vertical-align:top;font-weight:400">- Déficience intellectuelle légère à modérée ;<br/>- Développement du langage plus lent ;<br/>- Difficultés de concentration, apprentissage possible mais demande plus de temps.</td></tr></table>
+</div>
+<figure style="flex:0 0 50mm"><img src="fig/a4d1_fig1_main.jpg" style="width:50mm"/><figcaption><b>Fig 1 :</b> main d’un enfant trisomique avec un pli palmaire unique.</figcaption></figure>
+</div>
+<div class="row" style="margin:0;align-items:flex-end;justify-content:center">
+<figure><img src="fig/a4d1_fig2_caryotype.jpg" style="height:50mm"/><figcaption><b>Fig 2 :</b> caryotype d’un enfant trisomique.</figcaption></figure>
+<figure><img src="fig/a4d1_fig3_fille.jpg" style="height:50mm"/><figcaption><b>Fig 3 :</b> photo d’une fille trisomique.</figcaption></figure>
+</div>
+</div><div class="q"><span class="ql">Question :</span><div class="qb">À l’aide du tableau et des figures du document 1, <span class="v">dégager</span> les caractéristiques de la trisomie 21, et <span class="v">donner</span> la formule chromosomique de l’enfant atteint et celles des gamètes de ses parents.</div></div></div>
+
+<div class="keep"><div class="frame">
+<div class="dochead"><b>Document 2:</b>Interprétation chromosomique de l’origine de la trisomie 21</div>
+<p class="txt">La trisomie est une anomalie génétique. Son origine est le plus souvent une <span class="hl">non-disjonction accidentelle</span> des chromosomes lors de la formation de l’ovule ou du spermatozoïde (en phases 1 et 2 de méiose). Elle empêche les deux chromosomes 21 de se séparer, formant ainsi des cellules contenant deux exemplaires du même chromosome. Lors de la fécondation, le spermatozoïde apporte un troisième chromosome 21 : les cellules de l’individu sont alors trisomiques. La fig 1 représente une séparation normale des chromosomes au cours de la méiose, et la fig 2 montre une non-disjonction des chromosomes homologues lors de la 1<sup>re</sup> division méiotique chez une femme et la possibilité de fécondation pour les deux cas.</p>
+<figure><img src="fig/a4d2_figs.jpg" style="width:98mm;border:none"/><figcaption>Séparation <b>normale</b> (fig 1) et <b>anormale</b> (fig 2) des 2 chromosomes 21 lors de la méiose chez une femme + fécondation</figcaption></figure>
+</div><div class="q"><span class="ql">Questions :</span><div class="qb"><ol>
+<li>En se basant sur le texte et vos acquis, <span class="v">compléter</span> la fig 2 et <span class="v">déterminer</span> l’origine de cette anomalie.</li>
+<li>Dans 15,3 % des cas, l’anomalie de division se produit en 2<sup>e</sup> division de la méiose maternelle : <span class="v">schématiser</span> ce cas, avec les possibilités de fécondation.</li></ol></div></div></div>
+
+
+<div class="keep"><div class="part">B. Anomalie du nombre de chromosomes</div><div class="frame">
+<div class="dochead"><b>Document 3:</b>Le syndrome de Turner et le syndrome de Klinefelter</div>
+<div class="stitle">1- Caractéristiques et caryotypes des personnes atteintes :</div>
+<div class="row">
+<p class="txt" style="flex:1;margin:0">Le syndrome de <span class="hl">Turner</span> affecte les femmes et se caractérise par l’absence totale ou partielle d’un chromosome X (45, X), entraînant souvent une petite taille et une stérilité. Le syndrome de <span class="hl">Klinefelter</span> affecte les hommes et se caractérise par la présence d’un chromosome X supplémentaire (47, XXY), causant principalement une stérilité, un hypogonadisme et des caractéristiques physiques spécifiques. Les deux syndromes sont des anomalies des chromosomes sexuels et sont des causes majeures d’infertilité.</p>
+<figure style="flex:0 0 44mm"><img src="fig/a4d3_fig1_turner.jpg" style="width:44mm"/><figcaption><b>Fig 1 :</b> syndrome de Turner (ST).</figcaption></figure>
+<figure style="flex:0 0 44mm"><img src="fig/a4d3_fig2_klinefelter.jpg" style="width:44mm"/><figcaption><b>Fig 2 :</b> syndrome de Klinefelter (SK).</figcaption></figure>
+</div>
+<div class="stitle">2- Interprétation chromosomique de l’origine du (ST) et du (SK) :</div>
+<figure><img src="fig/a4d3_fig3_origine.jpg" style="width:78mm"/><figcaption><b>Fig 3 :</b> origine des syndromes de Klinefelter et de Turner.</figcaption></figure>
+</div><div class="q"><span class="ql">Questions :</span><div class="qb"><ol>
+<li><span class="v">Compléter</span> la fig 3(b), et <span class="v">comparer</span> le syndrome de Turner et celui de Klinefelter.</li>
+<li>En exploitant les données de la fig 3 (a et b), <span class="v">expliquer</span> l’origine de ces deux anomalies.</li></ol></div></div></div>
+
+<!-- ======================================================= ACTIVITÉ 5 -->
+
+
+
+
+<div class="keep"><div class="bar act"><span class="lbl">Activité</span><span class="num">5</span><span class="ttl">Les anomalies chromosomiques de structure et le diagnostic prénatal des anomalies chromosomiques</span></div><div class="intro">Les anomalies de structure touchent l’organisation interne des chromosomes (ruptures, pertes, échanges…), sans changer forcément le nombre total de chromosomes. Le diagnostic prénatal des anomalies chromosomiques utilise diverses techniques.
+  <div class="pb">Quels sont les types d’anomalies de la structure des chromosomes ?</div>
+<div class="pb">Quelles sont les techniques du diagnostic prénatal ?</div></div><div class="part">A. Les anomalies chromosomiques de structure</div><div class="frame">
+<div class="dochead"><b>Document 1:</b>Délétion chromosomique : le syndrome du « cri du chat »</div>
+<div class="row" style="margin:0;align-items:stretch">
+<figure style="flex:0 0 40mm"><img src="fig/a5d1_fillette.jpg" style="width:40mm"/></figure>
+<p class="txt" style="flex:1;margin:0;display:flex;align-items:center">Le syndrome du cri du chat est un trouble génétique rare chez l’être humain. Il est dû à une perte d’une partie du chromosome 5. Parmi les caractéristiques que présente le nouveau-né, on note : des pleurs caractéristiques rappelant le miaulement d’un chaton, un faible poids à la naissance, un crâne rond (microcéphalie), un développement mental et physique très limité…</p>
+<figure style="flex:0 0 57mm"><img src="fig/a5d1_caryotype.jpg" style="width:57mm"/></figure>
+</div>
+</div><div class="q"><span class="ql">Question :</span><div class="qb">À partir des données du document 1, <span class="v">dégager</span> la cause du syndrome du « cri du chat », et <span class="v">relever</span> trois caractéristiques d’un nourrisson atteint de ce syndrome.</div></div></div>
+
+<div class="keep"><div class="frame">
+<div class="dochead"><b>Document 2:</b>Translocation chromosomique</div>
+<p class="txt">Une translocation chromosomique est une anomalie de structure des chromosomes où un segment d’un chromosome se détache et se fixe sur un autre chromosome (non homologue). Si la translocation n’entraîne pas de perte de matériel chromosomique et donc de gènes, elle est qualifiée <i>d’équilibrée</i>. Si elle entraîne une perte ou un gain de matériel chromosomique et par conséquent une perte ou un gain de certains gènes, elle est qualifiée de <i>déséquilibrée</i>. Une translocation se produit généralement lors de la <span class="hl">méiose</span> cellulaire. Cependant, certaines translocations se produisent lors de la <span class="hl">mitose</span> cellulaire.</p>
+<table class="dt"><tr><th style="width:31%">Exemples de translocation</th><th style="width:22%">Résultats</th><th>Explications</th></tr>
+<tr><td class="c"><img src="fig/a5d2_ex1.jpg" style="height:17mm"/></td><td class="c"><img src="fig/a5d2_res1.jpg" style="height:17mm"/></td><td style="vertical-align:top">La translocation <span class="hl">simple</span> :<div class="dl"></div><div class="dl"></div></td></tr>
+<tr><td class="c"><img src="fig/a5d2_ex2.jpg" style="height:17mm"/></td><td class="c"><img src="fig/a5d2_res2.jpg" style="height:17mm"/></td><td style="vertical-align:top">La translocation <span class="hl">complète</span> :<div class="dl"></div><div class="dl"></div></td></tr>
+<tr><td class="c"><img src="fig/a5d2_ex3.jpg" style="height:17mm"/></td><td class="c"><img src="fig/a5d2_res3.jpg" style="height:17mm"/></td><td style="vertical-align:top">La translocation <span class="hl">réciproque</span> (réversible) :<div class="dl"></div><div class="dl"></div></td></tr></table>
+</div><div class="q"><span class="ql">Questions :</span><div class="qb"><ol>
+<li>En tenant compte des données du document 2, <span class="v">compléter</span> le tableau, et <span class="v">préciser</span> la différence entre une translocation complète (14/21) et une trisomie 21.</li>
+<li>En se basant sur vos acquis, <span class="v">proposer</span> des explications concernant l’origine des translocations.</li></ol></div></div></div>
+
+
+<div class="keep"><div class="part">B. Les techniques de diagnostic des anomalies chromosomiques</div><div class="frame">
+<div class="dochead"><b>Document 3:</b>Exemples d’examens réalisés pendant la grossesse</div>
+<p class="txt">Le diagnostic prénatal repose sur différents examens réalisés pendant la grossesse, comme les échographies et certaines analyses biologiques. Ces examens permettent de repérer des anomalies morphologiques, génétiques ou chromosomiques chez le fœtus. Ils peuvent inclure des prélèvements, tels qu’une amniocentèse ou une prise de sang maternel.</p>
+<table class="dt" style="font-size:9.4pt"><tr><th style="width:27%">Techniques</th><th style="width:13%">Périodes</th><th style="width:21%">Examens</th><th>Utilités</th></tr>
+<tr><td class="c"><div class="tname">Échographie</div><img src="fig/a5d3_echographie.jpg" style="width:40mm"/></td>
+<td class="c">1<sup>er</sup>, 2<sup>e</sup> et 3<sup>e</sup> trimestre</td><td class="c" style="font-weight:400">3 échographies recommandées</td>
+<td style="font-weight:400"><b>Vérifier</b> le développement du fœtus, <b>détecter</b> des malformations, <b>mesurer</b> la clarté nucale (risque de trisomie 21), <b>vérifier</b> la croissance, le placenta et le liquide amniotique.<br/>- <i>Sans danger</i> pour la mère et le fœtus.<br/>- Ne nécessite pas d’injection (non invasif).</td></tr>
+<tr><td><div class="tname" style="text-align:left">DPNI (Dépistage Prénatal Non Invasif)</div></td><td class="c">À partir de <span class="cm">10</span> SA</td>
+<td style="font-weight:400">Analyse de fragments d’ADN fœtal circulant dans le sang de la mère.</td>
+<td style="font-weight:400"><b>Dépiste</b> avec une très haute fiabilité les trisomies (21, 18, 13).<br/>- <i>Sans danger</i> pour la mère et le fœtus.</td></tr>
+<tr><td class="c"><div class="tname">Amniocentèse</div><img src="fig/a5d3_amniocentese.jpg" style="width:44mm"/></td><td class="c">Après <span class="cm">15</span> SA</td>
+<td style="font-weight:400">Prélèvement de liquide amniotique avec une fine aiguille.</td>
+<td style="font-weight:400"><b>Faire</b> un caryotype du fœtus, <b>détecter</b> des anomalies chromosomiques (trisomies, translocations…), <b>tester</b> certaines maladies génétiques.<br/>- <i>Léger risque</i> de fausse couche (0,1 à 0,3 %).</td></tr>
+<tr><td class="c"><div class="tname">Choriocentèse</div><img src="fig/a5d3_choriocentese.jpg" style="width:44mm"/></td><td class="c">Dès <span class="cm">11</span> SA</td>
+<td style="font-weight:400">Prélèvement de villosités placentaires.</td>
+<td style="font-weight:400">- <b>Caryotype</b> rapide, <b>diagnostic</b> de maladies génétiques.<br/>- <i>Risque</i> de fausse couche légèrement supérieur à l’amniocentèse.</td></tr>
+<tr><td class="c"><div class="tname">Cordocentèse</div><img src="fig/a5d3_cordocentese.jpg" style="width:44mm"/></td><td class="c">Après <span class="cm">18</span> SA</td>
+<td style="font-weight:400">Prélèvement de sang dans le cordon ombilical.</td>
+<td style="font-weight:400">- <b>Recherche</b> d’infections fœtales ;<br/>- <b>Analyse</b> de maladies hématologiques.<br/>- <i>Risque plus élevé</i> (rarement utilisée).</td></tr></table>
+<p class="txt" style="margin:1.5mm 0 0;font-weight:400"><b class="hl">SA :</b> semaines d’aménorrhée (absence des règles).<br/><b class="hl">NB :</b> L’IRM fœtale est utilisée après l’échographie en cas de doute sur des malformations. C’est un test qui permet le dépistage d’infections maternelles : VIH, syphilis, toxoplasmose, hépatites…</p>
+</div><div class="q"><span class="ql">Questions :</span><div class="qb"><ol>
+<li>L’échographie est une technique d’imagerie du corps humain qui utilise des ultrasons : <span class="v">dégager</span> des données du document 3 et de vos connaissances les avantages de cette technique.</li>
+<li><span class="v">Expliquer</span>, à vos camarades de classe, l’examen DPNI réalisé pendant la grossesse.</li>
+<li><span class="v">Comparer</span> l’amniocentèse et la choriocentèse. Quelle est la technique privilégiée, pour une femme enceinte, parmi celles proposées ? <span class="v">Justifier</span> la réponse.</li></ol></div></div></div>
+
+<!-- ======================================================= SCHÉMA BILAN -->
+<div class="pagebreak"></div>
+<div class="bilan-h">Schéma bilan</div>
+<div class="bilan">
+<p style="margin:0 0 1.8mm">L’étude de la transmission des caractères héréditaires et surtout des maladies et des anomalies héréditaires chez l’espèce humaine est basée sur :</p>
+<div class="bcard"><b>I- L’analyse d’ADN :</b> grâce à la technique de l’électrophorèse il est possible de repérer les allèles normaux et les allèles mutés chez un sujet et de préciser son génotype et son phénotype.</div>
+<div class="bcard"><b>II- L’analyse des pedigrees (arbres généalogiques) :</b> méthodologie d’analyse dans la génétique humaine.</div>
+<div class="bgrid">
+<div><div class="bhead">Maladie héréditaire.<br/>Allèle responsable <span class="cm">RÉCESSIF</span></div>
+<div class="bcell"><ul><li>La présence d’un individu malade issu d’un couple sain.</li><li>Présence d’un sujet sain qui est <i>hétérozygote</i>.</li></ul><img src="fig/bil_rec.svg" style="width:21mm"/></div></div>
+<div><div class="bhead">Maladie héréditaire.<br/>Allèle responsable <span class="cm">DOMINANT</span></div>
+<div class="bcell"><ul><li>La présence d’un individu sain issu d’un couple malade ; tous les individus malades ont au moins un parent malade.</li><li>Présence d’un sujet malade qui est <i>hétérozygote</i>.</li></ul><img src="fig/bil_dom.svg" style="width:21mm"/></div></div>
+</div>
+<table class="bt"><tr><th class="y" colspan="2">Transmission de maladies héréditaires autosomales</th></tr>
+<tr><th class="l">L’allèle morbide est <span class="cm">récessif</span></th><th class="l">L’allèle morbide est <span class="cm">dominant</span></th></tr>
+<tr><td><div class="in"><ul><li>Garçon sain issu d’une mère malade.</li><li>Fille malade issue d’un père sain.<br/>ex : <span class="ex">mucoviscidose</span></li></ul><img src="fig/bil_auto_rec.svg" style="width:21mm"/></div></td>
+<td><div class="in"><ul><li>Garçon malade issu d’une mère saine.</li><li>Fille saine issue d’un père malade.<br/>ex : <span class="ex">maladie de Huntington</span></li></ul><img src="fig/bil_auto_dom.svg" style="width:26mm"/></div></td></tr></table>
+<p class="warn">Le gène responsable de la maladie est représenté par deux allèles chez les filles et les garçons.</p>
+<table class="bt"><tr><th class="y" colspan="2">Transmission de maladies héréditaires liées au chromosome X</th></tr>
+<tr><th class="l">L’allèle morbide est <span class="cm">récessif</span></th><th class="l">L’allèle morbide est <span class="cm">dominant</span></th></tr>
+<tr><td><div class="in"><ul><li>Tous les garçons issus d’une mère malade sont malades.</li><li>Toute fille malade est issue d’un père malade.<br/>ex : <span class="ex">daltonisme</span></li></ul><img src="fig/bil_x_rec.svg" style="width:28mm"/></div></td>
+<td><div class="in"><ul><li>Tout garçon malade est issu d’une mère malade.</li><li>Toutes les filles issues d’un père malade sont malades.<br/>ex : <span class="ex">rachitisme vitamino-résistant</span></li></ul><img src="fig/bil_x_dom.svg" style="width:24mm"/></div></td></tr></table>
+<p class="warn">Le gène responsable de la maladie est représenté par deux allèles chez les filles et un seul allèle chez les garçons.</p>
+<table class="bt"><tr><th class="y">Transmission de maladies héréditaires liées au chromosome Y</th></tr>
+<tr><td><ul><li>Tous les garçons issus d’un père malade sont malades.</li><li>Toutes les filles sont saines puisqu’elles ne possèdent pas le chromosome Y.</li></ul></td></tr></table>
+<svg font-family="Carlito, sans-serif" font-size="13.5" font-weight="700" style="width:160mm;display:block;margin:2.5mm auto 0" viewbox="0 0 640 118">
+<defs><marker id="ah" markerheight="8" markerwidth="8" orient="auto" refx="7" refy="4"><path d="M0,0 L8,4 L0,8 z" fill="#222"></path></marker></defs>
+<rect fill="#fdf6c9" height="26" stroke="#333" stroke-width="1.2" width="220" x="210" y="2"></rect><text text-anchor="middle" x="320" y="20">Techniques de diagnostic prénatal</text>
+<rect fill="#dcecf9" height="24" stroke="#333" stroke-width="1.2" width="120" x="95" y="48"></rect><text text-anchor="middle" x="155" y="65">Non invasif</text>
+<rect fill="#dcecf9" height="24" stroke="#333" stroke-width="1.2" width="100" x="445" y="48"></rect><text text-anchor="middle" x="495" y="65">Invasifs</text>
+<g fill="#fff" stroke="#333" stroke-width="1.2"><rect height="24" width="100" x="40" y="90"></rect><rect height="24" width="70" x="170" y="90"></rect><rect height="24" width="100" x="340" y="90"></rect><rect height="24" width="100" x="450" y="90"></rect></g>
+<text text-anchor="middle" x="90" y="107">Échographie</text><text text-anchor="middle" x="205" y="107">DPNI</text>
+<text text-anchor="middle" x="390" y="107">Amniocentèse</text><text text-anchor="middle" x="500" y="107">Choriocentèse</text>
+<rect fill="#fff" height="24" stroke="#333" stroke-width="1.2" width="80" x="558" y="90"></rect><text text-anchor="middle" x="598" y="107">Cordocentèse</text>
+<g marker-end="url(#ah)" stroke="#222" stroke-width="1.3"><line x1="290" x2="170" y1="28" y2="47"></line><line x1="350" x2="480" y1="28" y2="47"></line>
+<line x1="140" x2="95" y1="72" y2="89"></line><line x1="170" x2="200" y1="72" y2="89"></line>
+<line x1="470" x2="400" y1="72" y2="89"></line><line x1="495" x2="498" y1="72" y2="89"></line><line x1="520" x2="590" y1="72" y2="89"></line></g>
+</svg>
+</div>
+<!-- ======================================================= EXERCICES -->
+<div class="pagebreak"></div>
+<div class="bar act"><span class="ttl" style="text-align:center;padding-left:3mm">Exercices d’évaluation</span></div>
+<div class="exo">
+<h3>Restitution des connaissances</h3>
+<div class="qt">I- Définir les notions suivantes :</div>
+<p class="ch" style="margin-left:0">Arbre généalogique – Carte chromosomique – Maladie gonosomique – Diagnostic prénatal – Anomalie chromosomique.</p>
+<div class="qt">II- Construire des phrases exprimant des idées importantes présentées en cours :</div>
+<p class="ch"><b>2.1-</b> autosomale, récessive, homozygote.</p>
+<p class="ch"><b>2.2-</b> gonosomale, dominante, père atteint, filles.</p>
+<p class="ch"><b>2.3-</b> risque génétique, probabilité, diagnostic prénatal.</p>
+<div class="qt">III- QCM : indiquer, pour chaque suggestion, la lettre qui correspond à la suggestion correcte.</div>
+<div class="avoid"><div class="qq">3.1 Dans le cas d’une anomalie héréditaire, si un couple atteint a donné une fille saine, l’anomalie est :</div>
+<p class="ch"><b>a)</b> Récessive liée au sexe.</p><p class="ch"><b>b)</b> Récessive autosomique.</p><p class="ch"><b>c)</b> Dominante autosomique.</p><p class="ch"><b>d)</b> Dominante liée au sexe.</p></div>
+<div class="avoid"><div class="qq">3.2 Dans le cas d’un gène récessif lié à X :</div>
+<p class="ch"><b>a)</b> Les enfants d’un couple sain sont toujours sains.</p><p class="ch"><b>b)</b> Les garçons d’un couple sain sont toujours atteints.</p><p class="ch"><b>c)</b> Les garçons d’un couple sain sont toujours sains.</p><p class="ch"><b>d)</b> Les filles d’un couple ne sont jamais porteuses.</p></div>
+<div class="avoid"><div class="qq">3.3 Si un individu présente un phénotype différent de celui de ses parents, ceci s’explique par :</div>
+<p class="ch"><b>a)</b> Le gène qui contrôle la maladie est porté par le chromosome X.</p><p class="ch"><b>b)</b> L’allèle muté est dominant.</p><p class="ch"><b>c)</b> Ses parents sont hétérozygotes.</p><p class="ch"><b>d)</b> Sa mère est homozygote.</p></div>
+<div class="avoid"><div class="qq">3.4 Le syndrome de Turner est représenté par :</div>
+<p class="ch"><b>a)</b> XXY.</p><p class="ch"><b>b)</b> X.</p><p class="ch"><b>c)</b> XXX.</p><p class="ch"><b>d)</b> Y.</p></div>
+<div class="avoid"><div class="qq">3.5 La trisomie 21 :</div>
+<p class="ch"><b>a)</b> Est surtout d’origine paternelle.</p><p class="ch"><b>b)</b> Est due essentiellement à une division équationnelle anormale.</p><p class="ch"><b>c)</b> Est due essentiellement à une division réductionnelle anormale.</p><p class="ch"><b>d)</b> Est surtout d’origine maternelle.</p></div>
+<div class="avoid"><div class="qq">3.6 Une fille saine issue d’une mère homozygote malade et d’un père sain, dans ce cas :</div>
+<p class="ch"><b>a)</b> L’allèle de la maladie est récessif.</p><p class="ch"><b>b)</b> L’allèle de la maladie est dominant.</p><p class="ch"><b>c)</b> Le gène qui contrôle cette maladie ne peut être lié à Y.</p><p class="ch"><b>d)</b> Le gène qui contrôle cette maladie ne peut être lié à X.</p></div>
+<h3 style="margin-top:2.5mm">Raisonnement scientifique</h3>
+<p class="ch" style="margin-left:0">Le doc 1 représente l’arbre généalogique d’une famille dont certains sujets sont atteints d’une maladie héréditaire.</p>
+<figure class="avoid" style="margin:1mm 0"><img class="boxed" src="fig/ped_exercice.svg" style="width:88mm"/><figcaption><b>Doc 1</b></figcaption></figure>
+<p class="ch" style="margin-left:0">On procède à une étude plus détaillée des gènes par la technique de l’électrophorèse qui peut être utilisée pour séparer les deux gènes normal et anormal. Les résultats obtenus pour le couple (III<sub>1</sub>, III<sub>2</sub>) et leurs enfants sont donnés en désordre par le doc 2.</p>
+<figure class="avoid" style="margin:1mm 0"><table class="dt" style="text-align:center"><tr><th style="text-align:left">Résultats</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+<tr><td><b>Nombre d’allèles (N)</b></td><td class="c">1</td><td class="c">2</td><td class="c">1</td><td class="c">0</td><td class="c">1</td></tr>
+<tr><td><b>Nombre d’allèles (m)</b></td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">1</td><td class="c">1</td></tr></table>
+<figcaption><b>Doc 2</b></figcaption></figure>
+<ol>
+<li><b>Déterminer</b> si l’allèle responsable de la maladie est dominant ou récessif. <b>Argumenter</b> votre réponse. <b>Utiliser</b> les symboles A : allèle normal, a : allèle malade.</li>
+<li><b>Déterminer</b> s’il s’agit d’un cas d’hérédité autosomale ou liée au sexe (X ou Y). <b>Discuter</b> chacune de ces hypothèses.</li>
+<li><b>En exploitant</b> le doc 2 :<br/>a- <b>Préciser</b> l’hypothèse confirmée par ces résultats. <b>Justifier</b>.<br/>b- <b>Montrer</b> que (N) correspond à l’allèle normal et (m) correspond à l’allèle muté.<br/>c- <b>Faire</b> correspondre les résultats A, B, C, D et E aux individus III<sub>1</sub>, III<sub>2</sub>, IV<sub>1</sub>, IV<sub>2</sub> et au fœtus IV<sub>3</sub> en <b>précisant</b> leurs sexes, leurs phénotypes et leurs génotypes possibles.<br/>d- <b>Préciser</b> le sexe et le phénotype du fœtus.</li></ol>
+</div>
 </body>
 </html>
