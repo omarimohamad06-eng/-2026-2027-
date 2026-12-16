@@ -1,5 +1,5 @@
-// Rendu du PDF « documents U3 chapitre 3 » + images du tableau (Doc16) et du schéma bilan (Doc18).
-// Usage : node build/render.js   (depuis evaluation_ch11/)
+// Rendu du PDF « documents U3 chapitre 3 ».
+// Usage : node build/render.js [sortie.pdf]   (depuis u3_ch3/)
 const { chromium } = require('playwright');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -16,14 +16,9 @@ const footer = `<div style="width:100%;font-family:'Liberation Serif',serif;font
   const p = await b.newPage({ viewport: { width: 760, height: 1100 }, deviceScaleFactor: 3 });
   await p.goto(HTML, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
-  await p.pdf({ path: path.join(ROOT, '2BAC_SVT_U3_Chapitre_3_Documents.pdf'), format: 'A4', printBackground: true,
+  await p.pdf({ path: process.argv[2] || path.join(ROOT, '2BAC_SVT_U3_Chapitre_3_Documents.pdf'), format: 'A4', printBackground: true,
     displayHeaderFooter: true, headerTemplate: header, footerTemplate: footer,
     margin: { top: '13mm', bottom: '12mm', left: '8mm', right: '8mm' } });
-  // images des documents construits en HTML
-  await p.emulateMedia({ media: 'print' });
-  // images des documents assemblés (pour la présentation)
-  const frames = await p.locator('.frame[data-doc]').all();
-  for (const f of frames) { const n = await f.getAttribute('data-doc'); await f.screenshot({ path: path.join(ROOT, 'docs', 'Frame_' + n + '.png') }); }
   await b.close();
   console.log('ok');
 })();
