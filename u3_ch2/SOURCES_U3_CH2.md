@@ -19,3 +19,11 @@
 | A3, Doc 2 : gènes liés drosophile | p. 41 | **Croisement 4 : 453/384/384/384 → 965/944/206/185** (données de Morgan, 17 % de recombinés). Avec les anciens chiffres, aucun linkage n'apparaissait |
 | A3, Doc 3 : carte factorielle + exercice | p. 42 | Phrase tronquée « de carte factorielle » → « Exemple : » |
 | Schéma bilan | redessiné d'après la présentation, diapos 54-55 | — |
+
+## Présentation SIMPLE : nouvelle mise en forme (décembre 2026)
+
+- Texte des réponses et des questions en **Calibri 32 gras** (bleu marine, mots clés en rouge), aligné à gauche, comme la diapo modèle du professeur. Une diapo trop longue est coupée en (1/2), (2/2).
+- **Interprétation chromosomique** refaite sur le modèle donné par le professeur : *Phénotypes / Génotypes (écriture en fraction, double trait) / Méiose → gamètes (un trait, proportion en dessous) / Fécondation → F1*, puis un **échiquier de croisement** coloré (gamètes ♂ en bleu, ♀ en rose, phénotype récessif en vert, létal en gris) et un encadré « Résultats théoriques ». Chaque ligne apparaît au clic.
+- Appliqué à : A1 Doc 1, Doc 2, Doc 3, Doc 4 ; A2 (croisements 1 et 2) ; A3 Doc 1, Doc 2 (croisements 2 et 4), exercice d'application. Même contenu qu'avant (mêmes génotypes, proportions et données) ; seule la mise en forme change.
+- **Exceptions à la taille 32 (à vérifier) :** l'échiquier 4 × 4 du dihybridisme (≈ 20 pt) et les encadrés de résultats des échiquiers à 4 colonnes (réduits pour tenir sur la diapo).
+- Choix à vérifier : dans les cases, l'allèle du gamète de la ligne est écrit en haut (comme le modèle) ; pour les croisements sans sexe indiqué (Doc 4), les en-têtes de l'échiquier sont P1/P2.
