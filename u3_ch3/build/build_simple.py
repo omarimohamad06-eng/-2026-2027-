@@ -1,8 +1,8 @@
 """Présentation simple du chapitre 3 – La génétique humaine (fond blanc, texte centré, réponses une ligne par clic).
 
-Documents : images de docs/ (produites par extract.py). Réponses : celles de la présentation du professeur, corrigées
+Documents : images des cadres du PDF des documents, nouveau style (docs/frames/, produites par render_frames.js). Réponses : celles de la présentation du professeur, corrigées
 et complétées ; les échiquiers et tableaux faux de la présentation sont refaits en tableaux PowerPoint.
-Usage : python3 build/build_simple.py   (depuis u3_ch3/, après extract.py)
+Usage : python3 build/build_simple.py   (depuis u3_ch3/, après node build/render_frames.js)
 """
 import shutil
 from PIL import Image
@@ -20,16 +20,70 @@ for f in ("s19_image16.png", "s31_image29.png", "s32_image30.png", "s35_image32.
     shutil.copy(ROOT / "raw_slides" / f, DOCS / "answers" / f)
 
 
-def doc(ttl, *imgs):
-    """Une diapo par image ; une image trop haute est coupée en deux diapos."""
+def doc(ttl, key):
+    """Document du nouveau style (docs/frames/<key>.png, produit par render_frames.js).
+    Un document trop haut pour l'écran est coupé en 2 ou 3 diapos, dans un espace vide entre deux blocs.
+    Les exercices (deux colonnes) sont coupés par colonne."""
+    name = f"frames/{key}.png"
+    cols = split_cols(name) if key == "exercices" else [name]
     parts = []
-    for img in imgs:
-        w, h = Image.open(DOCS / img).size
-        parts += split_rows(img) if h / w > 0.62 else [img]
-    for k, part in enumerate(parts):
+    for c in cols:
+        w, h = Image.open(DOCS / c).size
+        k = 2 if key == "exercices" else 1 if h / w <= 0.78 else 2 if h / w <= 1.25 else 3
+        parts += [c] if k == 1 else split_n(c, k)
+    for i, part in enumerate(parts):
         s = new()
-        title(s, ttl + (f" ({k + 1}/{len(parts)})" if len(parts) > 1 else ""), 26, BLUE)
-        picture(s, part)
+        title(s, ttl + (f" ({i + 1}/{len(parts)})" if len(parts) > 1 else ""), 26, BLUE)
+        picture(s, part, top=Inches(0.95))
+
+
+def split_cols(name):
+    """Sépare une page à deux colonnes à la colonne de pixels vide la plus proche du milieu."""
+    import numpy as np
+    im = Image.open(DOCS / name).convert("RGB")
+    a = np.asarray(im.convert("L"), dtype=float)
+    W = a.shape[1]
+    std = a.std(axis=0)
+    lo, hi = int(W * .45), int(W * .55)
+    x = lo + int(np.argmin(std[lo:hi]))
+    out = []
+    for i, (x0, x1) in enumerate(((0, x), (x, W))):
+        n = "split/" + name.split("/")[-1].replace(".png", f"_c{i + 1}.png")
+        im.crop((x0, 0, x1, im.height)).save(DOCS / n)
+        out.append(n)
+    return out
+
+
+def split_n(name, k):
+    """Coupe l'image en k morceaux ; chaque coupe est placée au milieu de la plus longue bande de lignes
+    uniformes (espace entre deux blocs) près de i/k de la hauteur."""
+    import numpy as np
+    im = Image.open(DOCS / name).convert("RGB")
+    a = np.asarray(im.convert("L"), dtype=float)
+    H = a.shape[0]
+    std = a[:, int(a.shape[1] * .03):int(a.shape[1] * .97)].std(axis=1)
+    flat = std < max(4.0, np.percentile(std, 5) + 2)
+    runs, y = [], 0
+    while y < H:
+        if flat[y]:
+            y0 = y
+            while y < H and flat[y]:
+                y += 1
+            runs.append((y0, y))
+        y += 1
+    cuts = [0]
+    for i in range(1, k):
+        t = H * i / k
+        cand = [r for r in runs if abs((r[0] + r[1]) / 2 - t) < H * .2] or [min(runs, key=lambda r: abs((r[0] + r[1]) / 2 - t))]
+        r = max(cand, key=lambda r: (r[1] - r[0]) - abs((r[0] + r[1]) / 2 - t) * .08)
+        cuts.append((r[0] + r[1]) // 2)
+    cuts.append(H)
+    out = []
+    for i in range(k):
+        n = "split/" + name.split("/")[-1].replace(".png", f"_p{i + 1}.png")
+        im.crop((0, cuts[i], im.width, cuts[i + 1])).save(DOCS / n)
+        out.append(n)
+    return out
 
 
 def ans_image(ttl, img, caption=None, top=Inches(1.1)):
@@ -84,9 +138,9 @@ for k, (sz, col) in enumerate(((40, RED), (34, NAVY), (20, GREY), (18, GREY))):
         r.font.size = Pt(sz); r.font.color.rgb = RGBColor.from_string(col)
 
 # ---------------------------------------------------------------- SITUATION
-doc("Situation d’entrée", "Doc01_situation_FISH_caryotype.png", "Doc02_situation_maladies_problemes.png")
-questions("Situation d’entrée", ["À partir de l’exploitation des données de la situation, __formuler__ les problèmes scientifiques de ce chapitre."])
-answers("situation d’entrée", [
+doc("Situation de départ", "situation")
+questions("Situation de départ", ["À partir de l’exploitation des données de la situation, __formuler__ les problèmes scientifiques de ce chapitre."])
+answers("situation de départ", [
     "Chez l’Homme, on ne peut pas appliquer les méthodes expérimentales classiques : **durée de génération longue**, **peu de descendants**, **contraintes éthiques**.",
     "Pourtant, des maladies héréditaires (mucoviscidose, daltonisme…) et des anomalies chromosomiques (Turner, Klinefelter) se transmettent ou apparaissent.",
     "**Problème 1 :** quelles sont les méthodes et les techniques d’étude de la transmission des maladies héréditaires chez l’Homme ?",
@@ -95,7 +149,7 @@ answers("situation d’entrée", [
 
 # ---------------------------------------------------------------- ACTIVITÉ 1
 section("Activité 1", "Les moyens utilisés pour l’étude de l’hérédité humaine")
-doc("Document 1 : le pedigree ou arbre généalogique", "Doc03_A1_D1_arbre_genealogique.png")
+doc("Document 1 : le pedigree ou arbre généalogique", "A1D1")
 questions("Document 1", ["À l’aide des données du doc 1, __dégager__ l’utilité de l’arbre généalogique."])
 answers("Document 1", [
     "L’arbre généalogique représente, avec des **symboles internationaux**, les relations familiales sur plusieurs générations.",
@@ -103,7 +157,7 @@ answers("Document 1", [
     "Il permet de déterminer si l’allèle responsable est **dominant ou récessif**, et si le gène est **autosomal ou lié au sexe**.",
     "Il permet d’identifier les **porteurs sains** et d’estimer le **risque** d’avoir un enfant malade."])
 
-doc("Document 2 : la réalisation d’un caryotype", "Doc04_A1_D2_caryotype.png")
+doc("Document 2 : la réalisation d’un caryotype", "A1D2")
 questions("Document 2", ["En se servant de la fig 1, __résumer__ les étapes du protocole de réalisation d’un caryotype.",
                          "__Identifier__ à partir des figs 2 et 3 le caryotype de l’homme et celui de la femme. __Justifier__ la réponse."])
 answers("Document 2", [
@@ -114,7 +168,7 @@ answers("Document 2", [
     "Fig 2 (caryotype 1) : deux chromosomes X → **femme : 46, XX** (44A + XX).",
     "Fig 3 (caryotype 2) : un grand X et un petit Y → **homme : 46, XY** (44A + XY)."])
 
-doc("Document 3 : la technique d’électrophorèse", "Doc05_A1_D3_electrophorese_a.png", "Doc06_A1_D3_electrophorese_b.png")
+doc("Document 3 : la technique d’électrophorèse", "A1D3")
 questions("Document 3", ["À partir des figs 1 et 2 et du texte, __décrire__ la technique de l’électrophorèse et __préciser__ son rôle, puis __dégager__ de la fig 3 les étapes de la séparation des fragments d’ADN.",
                          "Fig 4 : deux filles atteintes (S1 et S2) et un garçon sain (S3). __Montrer__, en __justifiant__, si l’allèle responsable de la maladie est dominant ou récessif."])
 answers("Document 3", [
@@ -127,7 +181,7 @@ answers("Document 3", [
 
 # ---------------------------------------------------------------- ACTIVITÉ 2
 section("Activité 2", "Les maladies héréditaires non liées aux chromosomes sexuels (autosomiques)")
-doc("Document 1 : la mucoviscidose", "Doc07_A2_D1_mucoviscidose.png")
+doc("Document 1 : la mucoviscidose", "A2D1")
 questions("Document 1", ["__Analyser__ l’arbre de la famille X et __montrer__ que la mucoviscidose est une maladie autosomique récessive.",
                          "__Déterminer__ les génotypes de II3, II6, II7, III3 et III4 (M : allèle sain ; m : allèle muté).",
                          "__Déterminer__, par un échiquier, la probabilité d’avoir un nouvel enfant malade pour le couple II6 – II7."])
@@ -146,7 +200,7 @@ ans_table("Document 1 – question 3",
           [["♂ \\ ♀", "½ M", "½ m"], ["½ M", "M//M  ¼  [sain]", "M//m  ¼  [sain]"], ["½ m", "M//m  ¼  [sain]", "m//m  ¼  **[malade]**"]],
           ["Probabilité d’avoir un nouvel enfant malade : **¼ (25 %)** ; enfant sain porteur : ½ ; sain non porteur : ¼."])
 
-doc("Document 2 : la phénylcétonurie (PCU)", "Doc08_A2_D2_PCU_texte.png", "Doc09_A2_D2_PCU_figures.png")
+doc("Document 2 : la phénylcétonurie (PCU)", "A2D2")
 questions("Document 2", ["__Dégager__ de la fig 1 quatre symptômes de la PCU, et __montrer__ à partir de la fig 2 que la PCU est autosomique récessive.",
                          "__Déterminer__ les génotypes de II3, II5, III8, III12, III16, IV18 et IV20 (S : sain ; s : muté).",
                          "__Expliquer__ la fréquence élevée de la maladie en génération IV, puis __déterminer__ la probabilité, pour le couple III9 – III10, d’avoir un enfant atteint."])
@@ -167,7 +221,7 @@ answers("Document 2 – question 3", [
     "Le mariage consanguin augmente le risque que deux porteurs d’un même allèle récessif s’unissent : d’où la fréquence élevée en IV.",
     "Couple III9 (S//s) × III10 (S//s) : probabilité d’un enfant malade (s//s) = ½ × ½ = **¼ (25 %)** à chaque naissance."])
 
-doc("Document 3 : la chorée de Huntington", "Doc10_A2_D3_Huntington.png")
+doc("Document 3 : la chorée de Huntington", "A2D3")
 questions("Document 3", ["__Montrer__ le mode de transmission de la chorée de Huntington.",
                          "__Déterminer__ les génotypes de I1, II2, III3 et IV2 (h : allèle normal ; H : allèle de la maladie).",
                          "__Calculer__ le risque pour le couple IV1 – IV2 d’avoir un enfant malade."])
@@ -186,7 +240,7 @@ answers("Document 3 – questions 2 et 3", [
 
 # ---------------------------------------------------------------- ACTIVITÉ 3
 section("Activité 3", "Les maladies héréditaires liées aux chromosomes sexuels (gonosomiques)")
-doc("Document 1 : le daltonisme", "Doc11_A3_D1_daltonisme_texte.png", "Doc12_A3_D1_daltonisme_figures.png")
+doc("Document 1 : le daltonisme", "A3D1")
 questions("Document 1", ["À partir des figs 1 et 2, __montrer__ que le daltonisme est une maladie récessive liée au chromosome X.",
                          "__Donner__ les génotypes de I1, I2, II2 et II4 (D : allèle dominant ; d : allèle récessif).",
                          "__Identifier__ parmi a1 et a2 (fig 3) l’allèle responsable de la maladie. __Justifier__.",
@@ -203,7 +257,7 @@ answers("Document 1 – questions 3 et 4", [
     "4. Le fœtus possède **deux allèles différents** (a1 et a2), donc deux chromosomes X : c’est une **fille**.",
     "Génotype : **Xᴰ Xᵈ** (Xᴰ de son père II3 sain, Xᵈ de sa mère II4 malade) ; phénotype : **saine**, conductrice."])
 
-doc("Document 2 : l’hémophilie", "Doc13_A3_D2_hemophilie_titre.png", "Doc14_A3_D2_hemophilie_arbre.png")
+doc("Document 2 : l’hémophilie", "A3D2")
 questions("Document 2", ["__Analyser__ l’arbre de la famille (P) et __montrer__ que l’hémophilie est une maladie récessive liée au chromosome X (H : normal ; h : maladie).",
                          "__Montrer__ que la mère II2, à phénotype normal, est conductrice de la maladie.",
                          "__Déterminer__ les génotypes de I1, I2, II3 et II4, puis la probabilité pour que les filles du couple II1 – II2 soient hémophiles."])
@@ -219,7 +273,7 @@ answers("Document 2 – question 3", [
     "Couple **II1 (Xᴴ Y) × II2 (Xᴴ Xʰ)** : toutes les filles reçoivent **Xᴴ de leur père** → probabilité d’une fille hémophile : **0**.",
     "(Les garçons, eux, ont ½ de risque d’être hémophiles.)"])
 
-doc("Document 3 : le rachitisme vitamino-résistant", "Doc15_A3_D3_rachitisme.png")
+doc("Document 3 : le rachitisme vitamino-résistant", "A3D3")
 questions("Document 3", ["__Montrer__ que le rachitisme vitamino-résistant est une maladie dominante et liée au sexe.",
                          "__Donner__ les génotypes de I1, I2, II4, III6 et IV5. __Justifier__ (R : allèle dominant ; r : allèle récessif).",
                          "__Déterminer__ la probabilité pour que l’enfant à naître du couple IV1 – IV2 soit atteint."])
@@ -240,7 +294,7 @@ ans_table("Document 3 – question 3",
            ["½ Y", "Xᴿ Y  ¼  **[garçon malade]**", "Xʳ Y  ¼  [garçon sain]"]],
           ["Probabilité que l’enfant à naître soit atteint : ¼ + ¼ = **½ (50 %)**."])
 
-doc("Document 4 : l’hypertrichose auriculaire", "Doc16_A3_D4_hypertrichose.png")
+doc("Document 4 : l’hypertrichose auriculaire", "A3D4")
 questions("Document 4", ["__Montrer__ que le gène responsable de cette anomalie est porté par le chromosome Y.",
                          "__Donner__ le génotype des individus porteurs et non porteurs de l’anomalie (P : poils aux oreilles ; N : normal).",
                          "__Montrer__ qu’il est impossible de déterminer la relation de dominance entre les deux allèles."])
@@ -253,7 +307,7 @@ answers("Document 4", [
 
 # ---------------------------------------------------------------- ACTIVITÉ 4
 section("Activité 4", "Les anomalies chromosomiques en rapport avec le nombre des chromosomes et leurs conséquences")
-doc("Document 1 : la trisomie 21", "Doc17_A4_D1_trisomie21.png")
+doc("Document 1 : la trisomie 21", "A4D1")
 questions("Document 1", ["__Dégager__ les caractéristiques de la trisomie 21, et __donner__ la formule chromosomique de l’enfant atteint et celles des gamètes de ses parents."])
 answers("Document 1", [
     "**Caractéristiques :** petite taille, visage arrondi, cou court, hypotonie musculaire, main large avec **pli palmaire unique**, doigts courts.",
@@ -262,7 +316,7 @@ answers("Document 1", [
     "Gamète anormal (le plus souvent l’ovule) : **n + 1 = 24 = 23A + X** (ou 23A + Y s’il s’agit du spermatozoïde).",
     "Gamète normal de l’autre parent : **n = 23 = 22A + X** ou **22A + Y**."])
 
-doc("Document 2 : interprétation chromosomique de la trisomie 21", "Doc18_A4_D2_trisomie_texte.png", "Doc19_A4_D2_trisomie_figures.png")
+doc("Document 2 : interprétation chromosomique de la trisomie 21", "A4D2")
 questions("Document 2", ["__Compléter__ la fig 2 et __déterminer__ l’origine de cette anomalie.",
                          "Dans 15,3 % des cas, l’anomalie se produit en 2ᵉ division de la méiose maternelle : __schématiser__ ce cas avec les possibilités de fécondation."])
 ans_image("Document 2 – question 1", "answers/s31_image29.png",
@@ -274,7 +328,7 @@ answers("Document 2 – question 1 (suite)", [
 ans_image("Document 2 – question 2", "answers/s32_image30.png",
           "Cas 2 : **non-séparation des chromatides** d’un chromosome 21 en **2e division** de la méiose (anaphase II)")
 
-doc("Document 3 : les syndromes de Turner et de Klinefelter", "Doc20_A4_D3_Turner_Klinefelter.png")
+doc("Document 3 : les syndromes de Turner et de Klinefelter", "A4D3")
 questions("Document 3", ["__Compléter__ la fig 3(b), et __comparer__ le syndrome de Turner et celui de Klinefelter.",
                          "En exploitant la fig 3 (a et b), __expliquer__ l’origine de ces deux anomalies."])
 ans_image("Document 3 – question 1 : fig 3(b) complétée", "answers/s35_image32.png")
@@ -288,7 +342,7 @@ answers("Document 3 – question 2", [
 
 # ---------------------------------------------------------------- ACTIVITÉ 5
 section("Activité 5", "Les anomalies chromosomiques de structure et le diagnostic prénatal")
-doc("Document 1 : le syndrome du « cri du chat »", "Doc21_A5_D1_cri_du_chat.png")
+doc("Document 1 : le syndrome du « cri du chat »", "A5D1")
 questions("Document 1", ["__Dégager__ la cause du syndrome du « cri du chat », et __relever__ trois caractéristiques d’un nourrisson atteint."])
 answers("Document 1", [
     "**Cause :** une anomalie de **structure** : la **délétion** (perte) d’une partie du **bras court du chromosome 5**.",
@@ -296,7 +350,7 @@ answers("Document 1", [
     "**Caractéristiques :** pleurs aigus rappelant le **miaulement d’un chat** ; **faible poids** à la naissance ;",
     "crâne rond et petit (**microcéphalie**) ; **retard** de développement mental et physique."])
 
-doc("Document 2 : la translocation chromosomique", "Doc22_A5_D2_translocation.png")
+doc("Document 2 : la translocation chromosomique", "A5D2")
 questions("Document 2", ["__Compléter__ le tableau, et __préciser__ la différence entre une translocation complète (14/21) et une trisomie 21.",
                          "En se basant sur vos acquis, __proposer__ des explications concernant l’origine des translocations."])
 answers("Document 2 – question 1", [
@@ -311,7 +365,7 @@ answers("Document 2 – question 2", [
     "Elles se produisent surtout pendant la **méiose** (échange anormal entre chromosomes non homologues), parfois pendant la mitose.",
     "Un parent porteur d’une translocation **équilibrée** peut produire des gamètes **déséquilibrés** → enfant atteint (ex. trisomie 21 par translocation)."])
 
-doc("Document 3 : les techniques de diagnostic prénatal", "Doc23_A5_D3_diagnostic_a.png", "Doc24_A5_D3_diagnostic_b.png")
+doc("Document 3 : les techniques de diagnostic prénatal", "A5D3")
 questions("Document 3", ["__Dégager__ les avantages de l’échographie.",
                          "__Expliquer__, à vos camarades de classe, l’examen DPNI réalisé pendant la grossesse.",
                          "__Comparer__ l’amniocentèse et la choriocentèse. Quelle est la technique privilégiée pour une femme enceinte ? __Justifier__."])
@@ -328,10 +382,9 @@ answers("Document 3 – question 3 (suite)", [
     "la **choriocentèse** est choisie quand un **diagnostic précoce** (dès 11 SA) est nécessaire."])
 
 # ---------------------------------------------------------------- BILAN + EXERCICES
-for k, part in enumerate(["Doc25_schema_bilan_a.png", "Doc26_schema_bilan_b.png"]):
-    s = new(); title(s, f"Schéma bilan ({k + 1}/2)"); picture(s, part, top=Inches(0.95))
+doc("Schéma bilan", "bilan")
 
-doc("Exercices d’évaluation", "Doc27_exercices_a.png", "Doc28_exercices_b.png")
+doc("Exercices d’évaluation", "exercices")
 answers("exercices – QCM (à vérifier)", [
     "3.1 → **c** (dominante autosomique) ; 3.3 → **c** ; 3.4 → **b** (45, X).",
     "3.5 → **d** (surtout d’origine maternelle) ; **c** est aussi exacte (anomalie surtout en 1re division, réductionnelle).",
