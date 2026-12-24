@@ -1,0 +1,7 @@
+Tes yeux, ton groupe sanguin, la couleur de tes cheveux : d'où ça vient ?
+Un caractère héréditaire se transmet de génération en génération. Le phénotype, c'est la forme sous laquelle il se manifeste.
+Exemple : le groupe sanguin est un caractère, avec quatre phénotypes : A, B, AB et O.
+Chaque caractère dépend d'un gène : une séquence de nucléotides de l'ADN, à un emplacement précis du chromosome, le locus.
+Un même gène existe sous plusieurs versions : les allèles.
+Deux allèles d'un même gène ne diffèrent que par leur séquence de nucléotides.
+Enregistre ça. Caractère, phénotype, gène, allèle : tu sais maintenant les distinguer ?
