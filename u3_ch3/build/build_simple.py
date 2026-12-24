@@ -11,7 +11,7 @@ from pptx.util import Emu, Inches, Pt
 
 import simple_helpers as H
 from simple_helpers import (P, SW, SH, NAVY, RED, BLUE, GREY, TEAL, new, box, title, picture, click_appear, section,
-                            split_rows, questions, answers)
+                            split_rows)
 
 ROOT, DOCS = H.ROOT, H.DOCS
 (DOCS / "answers").mkdir(exist_ok=True)
@@ -86,46 +86,133 @@ def split_n(name, k):
     return out
 
 
-def ans_image(ttl, img, caption=None, top=Inches(1.1)):
-    """Image de réponse qui apparaît au clic."""
-    s = new()
+# ------------------------------------------------------------------ typographie du chapitre 2 (Calibri 32)
+import re
+from PIL import ImageFont
+_FB = "/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf"
+_FC = {}
+SIZE = 32                                   # taille du texte de contenu (comme la présentation du chapitre 2)
+IN = 914400
+
+
+def plain(t):
+    return re.sub(r"\*\*|__", "", t)
+
+
+def tw(text, size):
+    """Largeur du texte en pouces (métriques de Carlito, équivalent de Calibri)."""
+    f = _FC.setdefault(size, ImageFont.truetype(_FB, size * 10))
+    extra = sum(plain(text).count(c) for c in "♂♀") * size * .55 / 72
+    return f.getlength(plain(text)) / 10 / 72 + extra
+
+
+def lh(size):
+    return size * 1.2 / 72
+
+
+def nlines(text, size, width):
+    n, cur = 1, ""
+    for w in plain(text).split():
+        t = (cur + " " + w).strip()
+        if tw(t, size) > width and cur:
+            n, cur = n + 1, w
+        else:
+            cur = t
+    return n
+
+
+def E(v):
+    return Emu(int(v * IN))
+
+
+def head(s, ttl):
     box(s, Inches(0.4), Inches(0.2), SW - Inches(0.8), Inches(0.7), [f"Réponses : {ttl}"], 26, base=TEAL)
-    shapes = []
+
+
+def paginate(lines, width, height, space, size=SIZE):
+    pages, cur, used = [], [], 0
+    for ln in lines:
+        h = lh(size) * nlines(ln, size, width - .25) + space / 72
+        if cur and used + h > height:
+            pages.append(cur); cur, used = [], 0
+        cur.append(ln); used += h
+    pages.append(cur)
+    return pages
+
+
+def questions(ttl, qs):
+    lines = [f"__{i}.__ {q}" if len(qs) > 1 else q for i, q in enumerate(qs, 1)]
+    pages = paginate(lines, SW / IN - 1.8, 5.8, 14)
+    for k, chunk in enumerate(pages):
+        s = new(); title(s, ttl + (f" ({k + 1}/{len(pages)})" if len(pages) > 1 else ""), 28)
+        box(s, Inches(0.9), Inches(1.3), SW - Inches(1.8), Inches(5.9), chunk, SIZE, space=14)
+
+
+def answers(ttl, lines, size=SIZE):
+    """Réponses en Calibri 32, alignées à gauche, une ligne par clic ; coupées en plusieurs diapos si besoin."""
+    width = SW / IN - 1.2
+    pages = paginate(lines, width, 6.2, 8, size)
+    for k, chunk in enumerate(pages):
+        s = new()
+        head(s, ttl + (f" ({k + 1}/{len(pages)})" if len(pages) > 1 else ""))
+        shapes, y = [], 1.05
+        for ln in chunk:
+            h = lh(size) * nlines(ln, size, width - .25) + .05
+            shapes.append(box(s, Inches(0.6), E(y), SW - Inches(1.2), E(h), [ln], size, align="l", space=0))
+            y += h + 8 / 72
+        click_appear(s, shapes)
+
+
+def ans_image(ttl, img, caption=None):
+    """Image de réponse qui apparaît au clic (légende en Calibri 32)."""
+    s = new()
+    head(s, ttl)
+    shapes, top = [], 1.05
     if caption:
-        shapes.append(box(s, Inches(0.6), Inches(0.95), SW - Inches(1.2), Inches(0.9), [caption], 22))
-        top = Inches(2.0)
-    shapes.append(picture(s, img, top=top, bottom=Inches(0.3)))
+        w = SW / IN - 1.2
+        h = lh(SIZE) * nlines(caption, SIZE, w - .25) + .05
+        shapes.append(box(s, Inches(0.6), E(top), SW - Inches(1.2), E(h), [caption], SIZE, align="l", space=0))
+        top += h + .15
+    shapes.append(picture(s, img, top=E(top), bottom=Inches(0.3)))
     click_appear(s, shapes)
 
 
-def ans_table(ttl, intro, rows, outro=(), col_w=None, size=20):
-    """Lignes de texte puis tableau (échiquier ou génotypes) puis conclusion, chaque élément au clic."""
-    s = new()
-    box(s, Inches(0.4), Inches(0.2), SW - Inches(0.8), Inches(0.7), [f"Réponses : {ttl}"], 26, base=TEAL)
-    shapes, y = [], Inches(1.0)
-    for ln in intro:
-        shapes.append(box(s, Inches(0.6), y, SW - Inches(1.2), Inches(0.55), [ln], size, space=0)); y += Inches(0.6)
+def ans_table(ttl, intro, rows, outro=(), col_w=None, size=SIZE):
+    """Lignes de texte, tableau (échiquier ou génotypes), conclusion : chaque élément au clic, en Calibri 32.
+    Si tout ne tient pas sur une diapo, la conclusion passe sur une diapo suivante."""
+    width = SW / IN - 1.2
+    ts = size - 4                                   # texte des cases
     nr, nc = len(rows), len(rows[0])
-    tw = SW - Inches(2.4)
-    rh = Inches(0.5)
-    gf = s.shapes.add_table(nr, nc, Emu((SW - tw) // 2), Emu(y + Inches(0.1)), Emu(tw), Emu(rh * nr))
+    tw_ = SW / IN - 1.2
+    cw = [c / sum(col_w) * tw_ for c in col_w] if col_w else [tw_ / nc] * nc
+    rh = [max(nlines(t, ts, cw[j] - .4) for j, t in enumerate(r)) * lh(ts) + .25 for r in rows]
+    hl = lambda ln: lh(size) * nlines(ln, size, width - .25) + .05
+    need = sum(hl(l) + 8 / 72 for l in intro) + sum(rh) + .3 + sum(hl(l) + 8 / 72 for l in outro)
+    split = need > 6.3
+    s = new(); head(s, ttl + (" (1/2)" if split and outro else ""))
+    shapes, y = [], 1.05
+    for ln in intro:
+        h = hl(ln); shapes.append(box(s, Inches(0.6), E(y), SW - Inches(1.2), E(h), [ln], size, align="l", space=0)); y += h + 8 / 72
+    gf = s.shapes.add_table(nr, nc, E((SW / IN - tw_) / 2), E(y + .1), E(tw_), E(sum(rh)))
     tbl = gf.table
-    if col_w:
-        tot = sum(col_w)
-        for j, cw in enumerate(col_w):
-            tbl.columns[j].width = Emu(int(tw * cw / tot))
+    for j in range(nc):
+        tbl.columns[j].width = E(cw[j])
     for i, row in enumerate(rows):
+        tbl.rows[i].height = E(rh[i])
         for j, txt in enumerate(row):
             c = tbl.cell(i, j)
             c.fill.solid()
             c.fill.fore_color.rgb = RGBColor.from_string("DCEBF7" if i == 0 or j == 0 else "FFFFFF")
             tf = c.text_frame; tf.word_wrap = True
             p = tf.paragraphs[0]; p._p.get_or_add_pPr().set("algn", "ctr")
-            H.runs(p, txt, size - 2, NAVY, bold=(i == 0 or j == 0))
+            H.runs(p, txt, ts, NAVY, bold=True)
     shapes.append(gf)
-    y += Inches(0.25) + rh * nr + Inches(0.1)
+    y += .1 + sum(rh) + .2
+    if split and outro:
+        click_appear(s, shapes)
+        s = new(); head(s, ttl + " (2/2)"); shapes, y = [], 1.05
     for ln in outro:
-        shapes.append(box(s, Inches(0.6), y, SW - Inches(1.2), Inches(0.55), [ln], size, space=0)); y += Inches(0.6)
+        h = hl(ln); shapes.append(box(s, Inches(0.6), E(y), SW - Inches(1.2), E(h), [ln], size, align="l", space=0)); y += h + 8 / 72
     click_appear(s, shapes)
 
 
@@ -397,7 +484,7 @@ answers("exercices – raisonnement scientifique", [
     "3a. A, C et D n’ont **qu’un seul allèle** : ce sont des hommes **hémizygotes** → le gène est **lié au chromosome X**.",
     "3b. D (seulement m) est le garçon malade IV1 : m = allèle muté ; A et C (seulement N) sont des garçons sains : N = allèle normal.",
     "3c. III1 : Xᴬ Y (A ou C) ; III2 : Xᴬ Xᵃ (E) ; IV1 : Xᵃ Y (D) ; IV2 : Xᴬ Xᴬ (B) ; IV3 : Xᴬ Y (A ou C).",
-    "3d. Le fœtus est un **garçon sain**."], size=19)
+    "3d. Le fœtus est un **garçon sain**."])
 
 out = ROOT / "2BAC_SVT_U3_Chapitre_3_Cours_SIMPLE.pptx"
 P.save(out)
