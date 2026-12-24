@@ -12,6 +12,6 @@ mix.CUES['c01'] = PAN + [
  (3, 's', .3, 'up', .45), (3, 'f', .1, 'popl', .7), (3, 'f', .3, 'click', .6), (3, 'f', .45, 'whoosh', .45), (3, 'f', .8, 'sparkle', .55), (3, 'e', .5, 'down', .4),
  (4, 'f', .15, 'pop', .7), (4, 'f', .45, 'pop', .7), (4, 'f', .75, 'chime', .45),
  (5, 's', .3, 'up', .45), (5, 'f', .15, 'click', .55), (5, 'f', .35, 'click', .55), (5, 'f', .62, 'ding', .6), (5, 'f', .72, 'sparkle', .5),
- (6, 's', .25, 'up', .45), (6, 's', 1.2, 'popl', .7), (6, 'e', 1.4, 'confetti', .75)]
+ (6, 's', 1.2, 'popl', .7), (6, 'e', 1.4, 'confetti', .75)]
 d = json.load(open(sys.argv[2]))['durs']
 print(mix.mix('c01', sys.argv[1], d, sys.argv[3]))

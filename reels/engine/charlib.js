@@ -17,9 +17,11 @@ SB.h=860;                                   // board ends at y 1190 so he never 
  const eo_=x=>1-Math.pow(1-x,3),eio_=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
  const bk=x=>{const c=.9,e=c+1;return 1+e*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
  function upd(g){
-  let w=null;for(const v of CH.win)if(g>=v[0]-.01&&g<=v[1]+.01){w=v;break}
-  if(!w){d.style.display='none';return}d.style.display='block';
-  const [a,b,kind]=w,kin=sg_(g,a,a+.55),kout=kind=='outro'?0:sg_(g,b-.42,b);
+  // back-to-back moments (gap < 0.8 s) are joined: he stays on screen instead of leaving and coming back
+  let wi=-1;for(let i=0;i<CH.win.length;i++){const v=CH.win[i],nx=CH.win[i+1];if(g>=v[0]-.01&&g<=(nx&&nx[0]-v[1]<.8?nx[0]:v[1])+.01){wi=i;break}}
+  if(wi<0){d.style.display='none';return}d.style.display='block';
+  const w=CH.win[wi],pv=CH.win[wi-1],nx=CH.win[wi+1],[a,b,kind]=w;
+  const kin=(pv&&a-pv[1]<.8)?1:sg_(g,a,a+.55),kout=(kind=='outro'||(nx&&nx[0]-b<.8))?0:sg_(g,b-.42,b);
   const off=(1-bk(kin))*HID+eio_(kout)*HID;
   q('chf').style.transform=`translate(${X}px,${Y+off}px) scale(${S})`;
   let beat=0;for(const t0 of CH.beats){const x=(g-t0)/.42;if(x>0&&x<1)beat=Math.max(beat,Math.sin(Math.PI*x)*(1-x*.3))}
