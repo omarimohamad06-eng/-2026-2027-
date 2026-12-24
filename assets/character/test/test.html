@@ -33,9 +33,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--board);col
 /* character: positioned in cutout pixels, then scaled */
 #fig{position:absolute;left:0;top:0;width:1138px;height:2081px;transform-origin:0 0}
 #sway{position:absolute;inset:0;transform-origin:569px 2081px}
-#head,#body{position:absolute;left:0;top:0;width:1138px;height:2081px}
+#head,#body,#hand,#wrist,#bodyw{position:absolute;left:0;top:0;width:1138px;height:2081px}
 #head{transform-origin:560px 448px}
-#body{transform-origin:569px 2081px}
+#bodyw{transform-origin:569px 2081px}
+#hand{transform-origin:948px 848px}
 #shadow{position:absolute;left:300px;top:2040px;width:560px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(80,55,30,.18),rgba(80,55,30,0))}
 </style></head>
 <body><div id="stage">
@@ -53,7 +54,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--board);col
   <div id="fig"><div id="sway">
     <div id="shadow"></div>
     <img id="head" src="../rig/head.png" alt="">
-    <img id="body" src="../rig/body.png" alt="">
+    <div id="bodyw">
+      <img id="wrist" src="../rig/wrist.png" alt="">
+      <img id="hand" src="../rig/hand.png" alt="">
+      <img id="body" src="../rig/body.png" alt="">
+    </div>
   </div></div>
 
   <div id="bubble">
@@ -102,15 +107,23 @@ function setT(t){
   const sway=0.35*Math.sin(2*Math.PI*t/5.2)+(-2.2*vIn)+(-1.4*vMv);
   $('#sway').style.transform=`rotate(${sway}deg)`;
   // breathing: body only (head is not scaled), head follows the shoulders
+  // gesture beats: short accents while he "talks" (bubble) and while he presents the title
+  const BEATS=[1.55,1.85,2.25,2.75,3.3, 5.8,6.4,7.0,7.6,8.15];
+  let beat=0;for(const b of BEATS){const x=(t-b)/0.42;if(x>0&&x<1)beat=Math.max(beat,Math.sin(Math.PI*x)*(1-x*0.3))}
+  const bounce=-7*beat;
   const br=0.5+0.5*Math.sin(2*Math.PI*(t-0.4)/3.4);
   const sy=1+0.006*br;
-  $('#body').style.transform=`scaleY(${sy})`;
+  $('#bodyw').style.transform=`translateY(${bounce}px) scaleY(${sy})`;
   const lift=(2081-448)*(sy-1);
   // head: small rigid tilt + nod; extra tilt toward the bubble while it talks, toward the board when the title lands
   const talk=seg(t,1.45,1.9)*(1-seg(t,3.7,4.2)), look=seg(t,7.6,8.1)*(1-seg(t,9.0,9.7));
   const tilt=1.1*Math.sin(2*Math.PI*t/4.3)+2.2*eio(talk)+1.8*eio(look);
-  const nod=2.5*Math.sin(2*Math.PI*t/2.9+1.1);
-  $('#head').style.transform=`translateY(${-lift+nod}px) rotate(${tilt}deg)`;
+  const nod=2.5*Math.sin(2*Math.PI*t/2.9+1.1)+5*beat;
+  // hand: open palm, alive at idle; dips on each beat; turns up towards the board while the title is written
+  const present=eio(seg(t,5.3,5.8))*(1-eio(seg(t,8.8,9.6)));
+  const handA=2.6*Math.sin(2*Math.PI*t/2.4+0.6) + 9*beat - 11*present - 4*eio(talk);
+  $('#hand').style.transform=`rotate(${handA}deg)`;
+  $('#head').style.transform=`translateY(${-lift+bounce+nod}px) rotate(${tilt}deg)`;
 
   // ---- speech bubble ----
   const bIn=seg(t,1.4,1.85), bOut=seg(t,3.75,4.1);

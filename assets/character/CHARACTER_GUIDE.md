@@ -3,7 +3,7 @@
 The 3D cartoon version of Pr. Omari Mohammed is the visual identity of the Med SVT Instagram
 account. This guide fixes how he appears in reels, so every reel looks the same.
 
-> Status: **test only, waiting for Pr. Omari's approval.** Do not put him in a full reel before that.
+> Status: **look approved by Pr. Omari** (v2 adds hand gestures). Full reels: build them with this guide.
 
 ## Files
 
@@ -11,11 +11,11 @@ account. This guide fixes how he appears in reels, so every reel looks the same.
 |---|---|
 | `reference.png` | The original image, as received. **Never modify it** (it is read-only). |
 | `mohammed_cutout.png` | Transparent cutout (1138×2081), no halo, no floor shadow. Use this one in reels. |
-| `rig/head.png`, `rig/body.png`, `rig/rig.json` | The same cutout split at the neck, for light head movement. At rest, stacked, they equal the cutout exactly. |
+| `rig/head.png`, `rig/body.png`, `rig/hand.png`, `rig/wrist.png`, `rig/rig.json` | The same cutout split into rigid pieces: the head (moves at the neck) and the open hand (moves at the wrist, under the sleeve). Stack order, back to front: head, wrist, hand, body. At rest the stack equals the cutout exactly. |
 | `POSE_PROMPTS.md` | Prompts to generate the extra poses (pointing, explaining, thinking, surprised, waving). |
 | `test/test.html`, `test/render.js` | The 10 s test scene and its renderer (Node Playwright + ffmpeg). |
 | `test/med_svt_character_test.mp4` | The 10 s test (1080×1920, 30 fps). |
-| `tools/cutout.py`, `tools/split_rig.py` | Scripts that rebuild the cutout and the rig from `reference.png`. |
+| `tools/cutout.py`, `tools/split_rig.py`, `tools/hand_rig.py` | Scripts that rebuild the cutout and the rig from `reference.png`, in this order. |
 
 ## Rules about the character
 
@@ -25,7 +25,10 @@ account. This guide fixes how he appears in reels, so every reel looks the same.
    - slide in or out, move, and scale the whole figure;
    - tilt the whole body by up to ±2°, only while he travels;
    - breathing: the body only, with vertical stretch at most +0.6%, origin at the feet; the head is never scaled;
-   - head tilt up to ±3° around the neck (pivot `rig.json` → `pivot`), and a nod of a few pixels.
+   - head tilt up to ±3° around the neck (pivot `rig.json` → `pivot`), and a nod of a few pixels;
+   - open hand: rotation between −12° and +10° around the wrist (pivot `rig.json` → `hand_pivot`), hand drawn under the sleeve;
+   - beats: rigid bounce of the whole figure (up to 7 px) with a head nod and a hand dip.
+   The clipboard arm does not move (the coat behind the clipboard does not exist in the image).
 4. **One pose = simple movements.** New gestures come from the new pose images, never from distorting this one.
 5. **He never covers text.** He comes in before the text, or the text is placed away from him.
 
@@ -117,6 +120,8 @@ Between those moments the board has the screen to itself. He is the host, not de
 - **Move to corner:** 1.1 s, ease in-out.
 - **Breathing:** body only, period 3.4 s.
 - **Head:** tilt ±1.1° (period 4.3 s), plus 2° towards the bubble and the title; nod ±2.5 px.
+- **Hand at idle:** ±2.6° (period 2.4 s). **Talking:** palm up 4°, plus a 9° dip on each beat. **Presenting the board:** palm turned up 11° towards the board.
+- **Beats:** 0.42 s each, on the key words of the voice (in the test, on the bubble words and while the title is written). In a full reel, put a beat on each stressed word of the voiceover.
 - **Bubble:** pop 0.45 s; words appear one after another, 0.15 s apart.
 - **Title:** "written" letter by letter, left to right. Hand-drawn teal underline drawn in 0.5 s.
 
