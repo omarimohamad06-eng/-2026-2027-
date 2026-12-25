@@ -1,0 +1,96 @@
+CAPTIONS + HASHTAGS — Med SVT · 2BAC · Unité 2, Chapitre 2 (Expression de l'information génétique)
+Copie-colle chaque bloc sous le reel correspondant. 5 hashtags max.
+
+============================================================
+C2-01 : Caractère, phénotype, gène, allèle
+============================================================
+Enregistre ce reel pour ne plus confondre caractère, phénotype, gène et allèle.
+
+Un caractère héréditaire se transmet de génération en génération. Le phénotype, c'est la forme sous laquelle il se manifeste : pour le groupe sanguin, A, B, AB ou O.
+
+Un gène est une séquence de nucléotides de l'ADN, à un emplacement précis du chromosome : le locus. Ses différentes versions sont les allèles.
+
+#svt #2bac #bacmaroc #genetique #biologie
+
+============================================================
+C2-02 : La mutation
+============================================================
+Cite un agent mutagène en commentaire.
+
+Des bactéries sensibles à la streptomycine donnent quelques colonies résistantes : c'est une mutation.
+
+La mutation est une modification brusque, rare, aléatoire et héréditaire de l'ADN. Elle crée un nouvel allèle et modifie le caractère.
+
+Agents mutagènes : UV, rayons X, radioactivité. Types de mutations : substitution, délétion, insertion.
+
+#svt #2bac #bacmaroc #mutation #genetique
+
+============================================================
+C2-03 : La drépanocytose
+============================================================
+Enregistre ce reel : la drépanocytose, l'exemple type de la relation gène, protéine, caractère.
+
+À l'échelle cellulaire : des hématies en forme de faucille. À l'échelle moléculaire : l'hémoglobine S forme des fibres rigides.
+
+Dans la chaîne bêta, l'acide glutamique est remplacé par une valine, à cause d'une seule substitution dans le gène : CTC devient CAC.
+
+Le gène détermine la protéine, la protéine détermine le caractère.
+
+#svt #2bac #bacmaroc #drepanocytose #genetique
+
+============================================================
+C2-04 : L'ARN messager
+============================================================
+Enregistre ce reel pour comprendre le rôle de l'ARN messager.
+
+Des cellules énucléées fabriquent des protéines dans le cytoplasme. Si on détruit l'ARN avec des ARNases, la synthèse s'arrête.
+
+L'expérience de Brachet avec l'uracile radioactif : l'ARN apparaît d'abord dans le noyau, puis dans le cytoplasme.
+
+L'ARNm est l'intermédiaire entre l'ADN et les protéines.
+
+#svt #2bac #bacmaroc #arn #biologie
+
+============================================================
+C2-05 : La transcription
+============================================================
+Dans l'ARN, A s'associe avec quelle base ? Réponds en commentaire.
+
+La transcription : l'ARN polymérase lit le brin transcrit de 3' vers 5' et synthétise un ARNm complémentaire, dans le noyau.
+
+Trois étapes : initiation, élongation, terminaison. L'ARNm a la même séquence que le brin non transcrit, avec U à la place de T.
+
+#svt #2bac #bacmaroc #transcription #arn
+
+============================================================
+C2-06 : Le code génétique
+============================================================
+Enregistre ce reel pour retenir les caractéristiques du code génétique.
+
+L'expérience de Nirenberg et Matthaei : poly U donne de la phénylalanine, poly C de la proline.
+
+Le code génétique se lit par codons de trois nucléotides : 64 codons pour 20 acides aminés. Il est universel, non ambigu et redondant. AUG est le codon initiateur ; UAA, UAG et UGA sont les codons stop.
+
+#svt #2bac #bacmaroc #codegenetique #genetique
+
+============================================================
+C2-07 : La traduction
+============================================================
+Enregistre ce reel pour réviser la traduction avant le contrôle.
+
+Les acteurs : ARNm, ribosomes, acides aminés et ARN de transfert avec leur anticodon.
+
+Les étapes de la traduction : initiation au codon AUG, élongation codon par codon, terminaison au codon stop. Plusieurs ribosomes sur un même ARNm forment un polysome.
+
+#svt #2bac #bacmaroc #traduction #biologie
+
+============================================================
+C2-08 : Bilan, de l'ADN à la protéine
+============================================================
+Fais le même exercice avec un autre gène en commentaire, je corrige.
+
+Exercice type bac : brin transcrit TAC AAA GGG CGG ATT. Transcription : AUG UUU CCC GCC UAA. Traduction : Met, Phe, Pro, Ala, stop.
+
+L'expression de l'information génétique : du gène à la protéine, de la protéine au caractère.
+
+#svt #2bac #bacmaroc #expressiongenetique #genetique
