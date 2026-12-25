@@ -1,6 +1,6 @@
 """Build the 2BAC PC Unité 2 courses from the 2BAC SVT courses (same documents and answers),
 adapted to the PC programme (orientations pédagogiques 2015):
- Ch1 Notion de l'information génétique   <- SVT U2 Ch1 (without Activité 5 'chromosomes', not in the PC programme)
+ Ch1 Notion de l'information génétique   <- SVT U2 Ch1 (all activities kept, including Activité 5 'chromosomes et caryotype')
  Ch2 Expression de l'information génétique <- SVT U2 Ch2
  Ch3 Transfert de l'information génétique par la reproduction sexuée <- SVT U3 Ch1
  Ch4 Lois statistiques de la transmission des caractères <- SVT U3 Ch2
@@ -29,10 +29,6 @@ for name, src, fname, num, gen in JOBS:
     if num == 1:
         s = s.replace('<li>Comment peut-on transférer l’information génétique d’un organisme à un autre ?</li>',
                       '<li>Comment l’information génétique est-elle transmise d’une génération à l’autre au cours de la reproduction sexuée ?</li>')
-        a = s.index('<!-- ===================== ACTIVITÉ 5 ===================== -->')
-        b = s.index('<!-- ===================== ACTIVITÉ 6 ===================== -->')
-        s = s[:a] + s[b:]
-        s = s.replace('<span class="lab">Activité 6 :</span>', '<span class="lab">Activité 5 :</span>')
     assert 'génie génétique' not in s.lower().replace('le génie génétique</h1>', ''), name
     (d / 'build' / fname).write_text(s, encoding='utf-8')
     shutil.copy(C / src / '.gitignore', d / '.gitignore')
