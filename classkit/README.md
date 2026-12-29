@@ -48,6 +48,14 @@ chapter 1 *Notion de l'information génétique* (22), chapter 2 *Expression de l
 
 To add a chapter or another level (TC, 1BAC…), copy one block in `js/banks.js`: `{ q: 'question', c: ['A', 'B', 'C', 'D'], a: index of the correct answer }`.
 
+### Import marks from Massar
+
+In **Gradebook**, press **Import Massar sheet (PDF)** and choose one or more "FeuilleSaisieNotes" PDFs exported from Massar.
+Each mark is matched to the student by Massar code; the class is found automatically. You choose which contrôle it goes into
+(by default the first one that is still empty), then press **Import**. A blank mark on the sheet leaves the gradebook unchanged,
+a mark that differs from one already entered replaces it (the dialog warns first), and each imported mark appears in the
+student's history as "Massar".
+
 ## 3. Attendance in seconds
 
 Students choose a seat for the whole year. In **Seating → Arrange**, tap a student and then a seat (or another student to swap).
@@ -103,7 +111,7 @@ classkit/js/app.js         teacher logic (storage, seating, gradebook, cards, qu
 classkit/js/shared.js      encryption, grade formula, QR drawing, anti-AI sentences
 classkit/js/banks.js       SVT question banks (2BAC SVT, Unit II, chapters 1–3)
 classkit/js/scanner.js     camera scanner: several QR cards per frame, and which side is up
-classkit/vendor/           jsQR 1.4.0 (Apache-2.0) and qrcode-generator 1.4.4 (MIT), copied here so it works offline
+classkit/vendor/           jsQR 1.4.0 (Apache-2.0), qrcode-generator 1.4.4 (MIT) and pdf.js 3.11.174 (Apache-2.0), copied here so it works offline
 classkit/data/             published portal.json (encrypted)
 classkit/private/          your roster (not in git)
 ```

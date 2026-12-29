@@ -87,13 +87,102 @@
     save();
     return true;
   }
-  function setScore(sid, f, val) {
+  function setScore(sid, f, val, why) {
     const g = gr(sid);
     const v = val === '' ? '' : CK.clamp(+val, 0, FIELDS[f].max);
-    if (String(g[f]) === String(v)) return;
+    if (String(g[f]) === String(v)) return false;
     g[f] = v;
-    (S.log[sid] = S.log[sid] || []).push({ t: Date.now(), f, set: v, v });
+    (S.log[sid] = S.log[sid] || []).push(Object.assign({ t: Date.now(), f, set: v, v }, why ? { why } : {}));
     save();
+    return true;
+  }
+
+  // ───────────────────────── Massar "Feuille de saisie des notes" import ─────────────────────────
+  // The sheet is a PDF from Massar: two columns of (code, name, mark). Only the Massar codes and the
+  // marks are needed, and both are plain text in the PDF, so the Arabic names are never parsed.
+  let pdfjsReady = null;
+  function loadPdfjs() {
+    if (!pdfjsReady) pdfjsReady = new Promise((ok, ko) => {
+      const sc = document.createElement('script');
+      sc.src = 'vendor/pdfjs/pdf.min.js';
+      sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js'; ok(window.pdfjsLib); };
+      sc.onerror = () => { pdfjsReady = null; ko(new Error('PDF reader could not be loaded')); };
+      document.head.appendChild(sc);
+    });
+    return pdfjsReady;
+  }
+  /** → { sheetClass, rows: [{ code, grade|null }] } */
+  async function readMassarPdf(file) {
+    const lib = await loadPdfjs();
+    const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+    const rows = [];
+    let sheetClass = '';
+    for (let p = 1; p <= doc.numPages; p++) {
+      const items = (await (await doc.getPage(p)).getTextContent()).items
+        .map(it => ({ s: it.str.trim(), x: it.transform[4], y: it.transform[5] })).filter(it => it.s);
+      items.forEach(it => { const m = it.s.match(/^(?:TC|[12]BAC)[A-Z]*-\d+$/); if (m && !sheetClass) sheetClass = m[0]; });
+      // group into lines by y, read each line left → right: [mark, name, code, mark, name, code]
+      const lines = [];
+      items.sort((a, b) => b.y - a.y || a.x - b.x).forEach(it => {
+        const ln = lines.find(l => Math.abs(l.y - it.y) < 3);
+        ln ? ln.items.push(it) : lines.push({ y: it.y, items: [it] });
+      });
+      lines.forEach(l => {
+        let pending = null;
+        l.items.sort((a, b) => a.x - b.x).forEach(it => {
+          if (/^\d{1,2}[,.]\d{1,2}$/.test(it.s)) pending = parseFloat(it.s.replace(',', '.'));
+          else if (/^[A-Z]\d{9}$/.test(it.s)) { rows.push({ code: it.s, grade: pending }); pending = null; }
+        });
+      });
+    }
+    return { sheetClass, rows };
+  }
+  async function importMassarSheets(files) {
+    const byCode = {};
+    S.classes.forEach(c => c.students.forEach(s => { if (s.code) byCode[s.code.toUpperCase()] = { c, s }; }));
+    const sheets = [];
+    for (const f of files) {
+      try {
+        const r = await readMassarPdf(f);
+        const matches = r.rows.map(x => Object.assign({}, x, byCode[x.code] || {}));
+        const count = {};
+        matches.forEach(m => { if (m.c) count[m.c.id] = (count[m.c.id] || 0) + 1; });
+        const cid = Object.keys(count).sort((a, b) => count[b] - count[a])[0];
+        const c = S.classes.find(k => k.id === cid);
+        // default contrôle: the first one still empty for most students of that class
+        let k = 1;
+        if (c) for (let i = 1; i <= nTestsOf(c); i++) { const empty = c.students.filter(s => gr(s.id)['t' + i] === '' || gr(s.id)['t' + i] == null).length; if (empty > c.students.length / 2) { k = i; break; } }
+        sheets.push({ name: f.name, sheetClass: r.sheetClass, c, k, rows: matches.filter(m => m.c === c), unknown: matches.filter(m => m.c !== c) });
+      } catch (e) { sheets.push({ name: f.name, error: e.message || String(e) }); }
+    }
+    const fmtRow = sh => {
+      if (sh.error) return `<tr><td>${esc(sh.name)}</td><td colspan="4" style="color:var(--bad)">Could not read: ${esc(sh.error)}</td></tr>`;
+      if (!sh.c) return `<tr><td>${esc(sh.name)}</td><td colspan="4" style="color:var(--bad)">${esc(sh.sheetClass || '?')}: no student of your classes matches these Massar codes.</td></tr>`;
+      const withMark = sh.rows.filter(r => r.grade != null);
+      const changed = withMark.filter(r => { const o = gr(r.s.id)['t' + sh.k]; return o !== '' && o != null && +o !== r.grade; }).length;
+      return `<tr><td class="small">${esc(sh.name)}</td><td><b>${esc(sh.c.name)}</b><br><span class="small muted">${esc(sh.sheetClass)}</span></td>
+        <td>${withMark.length} marks${sh.rows.length - withMark.length ? `<br><span class="small muted">${sh.rows.length - withMark.length} blank → left unchanged</span>` : ''}${sh.unknown.length ? `<br><span class="small" style="color:var(--bad)">${sh.unknown.length} code(s) not in this class</span>` : ''}</td>
+        <td><select data-k="${sheets.indexOf(sh)}">${Array.from({ length: nTestsOf(sh.c) }, (_, i) => `<option value="${i + 1}" ${sh.k === i + 1 ? 'selected' : ''}>Contrôle ${i + 1}</option>`).join('')}</select></td>
+        <td class="small">${changed ? `<span style="color:var(--warn)">${changed} already different → replaced</span>` : ''}</td></tr>`;
+    };
+    dialog('', (d, close) => {
+      d.style.width = 'min(820px, 100%)';
+      const draw = () => {
+        d.innerHTML = `<h3>Import Massar marks</h3>
+          <p class="small muted">Each student is matched by Massar code. Check the class and the contrôle, then press Import.</p>
+          <div style="overflow:auto"><table class="list"><thead><tr><th>File</th><th>Class</th><th>Found</th><th>Into</th><th></th></tr></thead><tbody>${sheets.map(fmtRow).join('')}</tbody></table></div>
+          <div class="row" style="margin-top:12px"><span class="spacer"></span><button class="btn" id="mx">Cancel</button><button class="btn pri" id="mok" ${sheets.some(s => s.c) ? '' : 'disabled'}>Import</button></div>`;
+        $$('select[data-k]', d).forEach(sel => sel.onchange = () => { sheets[+sel.dataset.k].k = +sel.value; draw(); });
+        $('#mx', d).onclick = close;
+        $('#mok', d).onclick = () => {
+          let n = 0;
+          sheets.filter(sh => sh.c).forEach(sh => sh.rows.forEach(r => { if (r.grade != null && setScore(r.s.id, 't' + sh.k, r.grade, 'Massar')) n++; }));
+          close();
+          toast(`${n} mark(s) imported`);
+        };
+      };
+      draw();
+    });
   }
 
   function toast(msg) {
@@ -370,6 +459,7 @@
         <input type="date" id="date" value="${S.ui.date}">
         <input type="text" id="q" placeholder="Search name or number" style="width:200px">
         <span class="spacer"></span>
+        <label class="btn sm acc" title="FeuilleSaisieNotes PDF from Massar">Import Massar sheet (PDF)<input type="file" id="massar" accept="application/pdf,.pdf" multiple hidden></label>
         <button class="btn sm" id="csv">Export CSV</button>
         <button class="btn sm" id="print">Print</button>
       </div>
@@ -391,6 +481,7 @@
     };
     $('#print').onclick = () => window.print();
     $('#csv').onclick = () => exportCsv(c);
+    $('#massar').onchange = e => { const fs = Array.from(e.target.files || []); e.target.value = ''; if (fs.length) importMassarSheets(fs); };
     const tb = $('tbody', v);
     tb.addEventListener('click', e => {
       const b = e.target.closest('.step button');
@@ -897,7 +988,7 @@
   }
 
   // expose a few things for tests
-  window.ClassKit = { get state() { return S; }, importRoster, parseResult, buildBundle, render };
+  window.ClassKit = { get state() { return S; }, importRoster, importMassarSheets, readMassarPdf, parseResult, buildBundle, render };
   if (!S.ui.cls && S.classes[0]) S.ui.cls = S.classes[0].id;
   render();
 })();
